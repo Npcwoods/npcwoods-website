@@ -220,6 +220,13 @@ img{display:block;max-width:100%}
 .reviews-head{text-align:center;padding:0 24px;margin-bottom:28px}
 .reviews-head h2{font-size:clamp(22px,3vw,32px);font-weight:800;letter-spacing:-0.04em;margin-bottom:4px}
 .reviews-head p{color:var(--muted);font-size:14px}
+.reviews-google-link{margin-top:12px}
+.reviews-google-link a{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:44px;padding:10px 16px;
+  color:var(--blue-bright);font-size:14px;font-weight:600;
+  text-decoration:underline;text-underline-offset:3px;
+}
 .stars-row{display:inline-flex;gap:3px;margin-bottom:6px}
 .stars-row svg{width:18px;height:18px;fill:#f59e0b}
 .scroll-mask{
@@ -1295,6 +1302,7 @@ a{color:inherit}
     </div>
     <h2>80+ five-star Google reviews. Here’s what patients say on Facebook.</h2>
     <p>5.0★ on Google · 100% recommend on Facebook</p>
+    <p class="reviews-google-link"><a href="https://www.google.com/maps?cid=3312937827203639872" target="_blank" rel="noopener">Read our Google reviews</a></p>
   </div>
   <div class="scroll-mask">
     <div class="scroll-track">
@@ -1586,6 +1594,7 @@ if ($npcwoods_footer && is_readable($npcwoods_footer)) {
     "priceRange": "$59",
     "sameAs": [
       "https://share.google/XlmNvRT4vihOJ8KBH",
+      "https://www.google.com/maps?cid=3312937827203639872",
       "https://www.facebook.com/people/NPCWoods-Telemed-Clinic/61576036816823/",
       "https://www.legitscript.com/websites/?checker_keywords=npcwoods.com"
     ],
