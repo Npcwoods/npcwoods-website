@@ -266,6 +266,7 @@ No.
 - [Pricing](https://npcwoods.com/pricing/)
 - [Credentials](https://npcwoods.com/credentials/)
 - [How it works](https://npcwoods.com/how-it-works/)
+- [Text-only telehealth](https://npcwoods.com/text-only-telehealth/): see a nurse practitioner by text, no video call, no app; $59 flat, and you only pay if the nurse practitioner can treat you; must be physically in one of the 14 states during the visit.
 - [Conditions](https://npcwoods.com/conditions/)
 - [FAQ](https://npcwoods.com/faq/)
 - [Telehealth vs urgent care](https://npcwoods.com/telehealth-vs-urgent-care/)

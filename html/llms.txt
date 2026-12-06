@@ -141,6 +141,7 @@ Community pages (not condition-specific): [Murphy, NC](https://npcwoods.com/murp
 - [About](https://npcwoods.com/about/): who Chris is
 - [FAQ](https://npcwoods.com/faq/): common questions
 - [How it works](https://npcwoods.com/how-it-works/): the visit in three texts
+- [Text-only telehealth](https://npcwoods.com/text-only-telehealth/): see a nurse practitioner by text, no video call, no app; $59 flat, and you only pay if the nurse practitioner can treat you; must be physically in one of the 14 states during the visit.
 - LegitScript certified
 - Google reviews on the live site
 - HIPAA-compliant text visits
