@@ -209,6 +209,7 @@ telehealth-vs-urgent-care
 terms-of-service
 teton-county-text-visit
 text
+text-only-telehealth
 torrance-county-text-visit
 travel-telehealth-text-visit
 trust-video
