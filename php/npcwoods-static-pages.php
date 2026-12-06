@@ -25,6 +25,7 @@ add_action( "template_redirect", function() {
         "/learn/mastitis/text-vs-in-person/" => "learn/mastitis/text-vs-in-person/index.html",
         "/ski-trip-sick/park-city-ut/" => "ski-trip-sick/park-city-ut/index.html",
         "/ski-trip-sick/breckenridge-co/" => "ski-trip-sick/breckenridge-co/index.html",
+        "/ski-trip-sick/aspen-co/" => "ski-trip-sick/aspen-co/index.html",
     );
     $req_path = trailingslashit( (string) parse_url( $_SERVER["REQUEST_URI"], PHP_URL_PATH ) );
     if ( isset( $path_map[ $req_path ] ) ) {
