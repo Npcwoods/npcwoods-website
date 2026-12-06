@@ -186,6 +186,7 @@ san-juan-county-text-visit
 screening-labs
 seattle-gameday-text-visit
 seattle-needle-text-visit
+sick-on-new-years
 sick-on-vacation-text-visit
 sinus-infection-treatment
 sinus-infection-treatment/chandler-az

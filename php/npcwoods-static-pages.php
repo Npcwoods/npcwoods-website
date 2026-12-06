@@ -82,6 +82,7 @@ add_action( "template_redirect", function() {
         "sick-on-vacation-text-visit" => "sick-on-vacation-text-visit/index.html",
         "travel-telehealth-text-visit" => "travel-telehealth-text-visit/index.html",
         "text-only-telehealth" => "text-only-telehealth/index.html",
+        "sick-on-new-years" => "sick-on-new-years/index.html",
         "provo-y-text-visit" => "provo-y-text-visit/index.html",
         "bozeman-text-visit" => "bozeman-text-visit/index.html",
         "red-rocks-text-visit" => "red-rocks-text-visit/index.html",
