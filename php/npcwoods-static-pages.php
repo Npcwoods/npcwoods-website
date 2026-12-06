@@ -81,6 +81,7 @@ add_action( "template_redirect", function() {
         "out-of-town-medication-refill" => "out-of-town-medication-refill/index.html",
         "sick-on-vacation-text-visit" => "sick-on-vacation-text-visit/index.html",
         "travel-telehealth-text-visit" => "travel-telehealth-text-visit/index.html",
+        "text-only-telehealth" => "text-only-telehealth/index.html",
         "provo-y-text-visit" => "provo-y-text-visit/index.html",
         "bozeman-text-visit" => "bozeman-text-visit/index.html",
         "red-rocks-text-visit" => "red-rocks-text-visit/index.html",
