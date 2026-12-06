@@ -8,6 +8,7 @@
 add_action( 'template_redirect', function() {
     $page_map = array(
         'telehealth-vs-urgent-care' => 'telehealth-vs-urgent-care/index.html',
+        'urgent-care-cost'          => 'urgent-care-cost/index.html',
         'uti-treatment-online'      => 'uti-treatment-online/index.html',
         'skip-the-urgent-care-phoenix-az' => 'skip-the-urgent-care-phoenix-az/index.html',
         'urgent-care-vs-text-visit-phoenix-az' => 'urgent-care-vs-text-visit-phoenix-az/index.html',
