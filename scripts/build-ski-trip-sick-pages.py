@@ -40,7 +40,7 @@ def credit_line(key, what):
     lic = c['license'].replace(' au', ' AU')
     artist = c['artist'].replace('  ', ' ').replace('MICHAEL JIROCH & …', 'Michael Jiroch (Panoramio)')
     date = c['date'].replace('Taken on\xa0', '').replace('Taken on ', '')
-    return (f'Photo: {esc(what)}. By {esc(artist)}, {esc(date.split(" ")[0] if re.match(r"^\\d{4}-", date) else date)}, '
+    return (f'Photo: {esc(what)}. By {esc(artist)}, {esc(date.split(" ")[0] if re.match(r"^\d{4}-", date) else date)}, '
             f'<a href="{c["page"]}" rel="noopener">Wikimedia Commons</a>, '
             f'<a href="{c["license_url"]}" rel="noopener license">{esc(lic)}</a>. Not an official resort or town photo, and not a partnership.')
 
@@ -618,6 +618,57 @@ def faq_for(p):
          "$59 flat. You only pay if I can treat you. No subscription and no video."),
     ]
 
-for P in (PARK_CITY, BRECK):
+
+ASPEN = dict(
+    slug='aspen-co', city='Aspen', state='Colorado', board='Colorado Board of Nursing (DORA)',
+    state_url='https://npcwoods.com/colorado-telemedicine/',
+    h1='Sick in Aspen? Help is a text message away.',
+    desc='Sick on an Aspen ski trip? Text Chris Woods, a nurse practitioner licensed in Colorado, from the condo or hotel. $59 flat, only if he can treat you.',
+    og_alt='Sick in Aspen? Help is a text message away. Chris Woods, nurse practitioner, $59 text visit.',
+    sms="Hi Chris, I'm in Aspen, Colorado on a ski trip and I'd like to start a $59 visit.",
+    ghost='ghost-as-galena.jpg', ghost_h=1182,
+    hero_sub="Stuck in the condo after the long drive in on Highway 82, with sinus pressure, a sore throat, or a kid with pink eye? Text me, Chris Woods, a nurse practitioner licensed in Colorado. $59 flat, no video, and you only pay if I can treat you.",
+    thread=[('user', "We drove in on 82 this afternoon. My sinuses have been pounding since we got here and my throat is raw 😩"),
+            ('chris', "That's a long winter drive, and Aspen sits around 8,000 feet, so the first night can be rough. Any trouble breathing at rest, confusion, or a headache that keeps getting worse?"),
+            ('user', "No, just stuffy and sore. I don't want to lose tomorrow."),
+            ('chris', "Got it. Here's your plan for tonight, and I'll check in tomorrow 🏔️")],
+    answer=f"Yes. If you get sick on a ski trip in Aspen, you can text Chris Woods, a nurse practitioner licensed in Colorado, at <a href=\"{sms(chr(72)+'i Chris, I' + chr(39) + 'm in Aspen, Colorado on a ski trip and I' + chr(39) + 'd like to start a $59 visit.')}\">{PHONE}</a>. It's a $59 text visit from your condo or hotel. No video and no app, and you only pay if I can treat you. You must be physically in Colorado during the visit, and a parent or guardian runs a visit for a kid.",
+    stat_where='condo or hotel',
+    vs_where='Condo, hotel, or the car',
+    places_title='Aspen spots where a text beats a waiting room',
+    places_intro='You came for the snow, not a lobby. Here is how a $59 text visit fits the places you already know.',
+    places=[
+        dict(key='as-galena', img='as-galena.jpg', h=827, alt='Downtown Aspen, Colorado, with snow on the mountain above the brick buildings',
+             what='South Galena Street in Aspen, with snow on the mountain above town', title='Downtown, with the mountain right there',
+             paras=["You can see the mountain from the middle of town. You walked around after the last run, and by evening someone in your group is in the condo with a raw throat or a pounding head.",
+                    "Text me from the room instead of giving up tomorrow. I'll ask a few questions, and if a prescription fits, it goes to a pharmacy near where you're staying."]),
+        dict(key='as-cooper', img='as-cooper.jpg', h=1750, alt='The brick pedestrian mall on East Cooper Avenue in Aspen, with leftover snow and historic storefronts',
+             what='The brick pedestrian mall on East Cooper Avenue, Aspen', title='The brick pedestrian mall',
+             paras=["You came off the hill, walked the brick mall for dinner, and the dry air caught up with you on the walk back. Nobody wants to spend the next morning in a waiting room.",
+                    "Send me a text from the couch. You'll get a clear plan by text, and you can stay in."]),
+        dict(key='as-hwy82', img='as-hwy82.jpg', h=862, alt='Mount Sopris in winter, seen from Colorado Highway 82, the winter road into Aspen',
+             what='Mount Sopris in winter, seen from Highway 82', title='The long way in, once the pass is closed',
+             paras=["Independence Pass on Highway 82 is closed all winter, so you came in the long way down the valley, past the big snowy peak. That's a long drive even when everyone feels fine.",
+                    "If someone is stuffed up, feverish, or a kid wakes up with pink eye after that trip, you shouldn't have to get back in the car for a lobby. Text me from the condo."]),
+        dict(key='as-bus', img='as-bus.jpg', h=534, alt='A Roaring Fork Transportation Authority bus headed into Aspen in the snow',
+             what='A valley bus headed into Aspen in the snow', title='No rental car? Take the bus',
+             paras=["Plenty of people ride the valley buses and never rent a car. Getting across town with a fever, or a kid who just threw up, is a hassle.",
+                    "A text visit doesn't need a ride. A parent or guardian can text me from the condo and get a plan without leaving."]),
+    ],
+    help_intro='Aspen sits around 8,000 feet, and the air is dry. A lot of people who flew into Denver and then drove the valley feel it in their sinuses, their throat, and their sleep the first couple of days. These are the texts I see most on a ski trip.',
+    symptoms=COMMON_SYMPTOMS,
+    altitude="Aspen is about 8,000 feet up, and many condos and hotels sit even a little higher. A mild headache and poor sleep the first night or two are common. Shortness of breath at rest, confusion, or a headache that keeps getting worse is not a text. That's 911 or the ER.",
+    bottom_h="Sick in Aspen? Keep the trip. Text me.",
+    more=[('Colorado telemedicine', 'https://npcwoods.com/colorado-telemedicine/'),
+          ('Sick on vacation', 'https://npcwoods.com/sick-on-vacation-text-visit/'),
+          ('Travel telehealth', 'https://npcwoods.com/travel-telehealth-text-visit/'),
+          ('Sinus infection', 'https://npcwoods.com/sinus-infection-treatment/'),
+          ('Pink eye', 'https://npcwoods.com/pink-eye-treatment/'),
+          ('Strep throat', 'https://npcwoods.com/strep-throat-treatment/'),
+          ('UTI treatment', 'https://npcwoods.com/uti-treatment/'),
+          ('Credentials', 'https://npcwoods.com/credentials/')],
+)
+
+for P in (PARK_CITY, BRECK, ASPEN):
     P['faq'] = faq_for(P)
     build(P)

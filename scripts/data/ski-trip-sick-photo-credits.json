@@ -77,5 +77,91 @@
   "date": "Taken on\u00a028 March 2015, 20:34:13",
   "desc": "Park City Utah Looking down Main Street 2015 photo Don Ramey Logan",
   "coords": null
+ },
+ "as-cooper": {
+  "title": "File:Aspen Colorado E Cooper avenue.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Aspen_Colorado_E_Cooper_avenue.jpg",
+  "original": "https://upload.wikimedia.org/wikipedia/commons/1/1c/Aspen_Colorado_E_Cooper_avenue.jpg",
+  "size": "4912x7360",
+  "artist": "Wolfgang Moroder",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "date": "2016-03-14",
+  "desc": "E Cooper avenue in Aspen, Colorado .",
+  "coords": [
+   {
+    "lat": 39.18807,
+    "lon": -106.81923,
+    "primary": "",
+    "globe": "earth"
+   }
+  ],
+  "credit": "Own work"
+ },
+ "as-galena": {
+  "title": "File:Aspen Galena Street.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Aspen_Galena_Street.jpg",
+  "original": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Aspen_Galena_Street.jpg",
+  "size": "7360x4349",
+  "artist": "Wolfgang Moroder",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "date": "2015-04-08",
+  "desc": "View of South Galena street in Aspen",
+  "coords": [
+   {
+    "lat": 39.18967,
+    "lon": -106.81842,
+    "primary": "",
+    "globe": "earth"
+   }
+  ],
+  "credit": "Own work"
+ },
+ "as-hwy82": {
+  "title": "File:Mt Sopris from Colorado State Highway 82.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Mt_Sopris_from_Colorado_State_Highway_82.jpg",
+  "original": "https://upload.wikimedia.org/wikipedia/commons/2/2c/Mt_Sopris_from_Colorado_State_Highway_82.jpg",
+  "size": "3264x2010",
+  "artist": "Rudi Riet (cropped and color-corrected by Daniel Case)",
+  "license": "CC BY-SA 2.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+  "date": "2009-02-07 08:24",
+  "desc": "Mt. Sopris",
+  "coords": [
+   {
+    "lat": 39.266381,
+    "lon": -107.177467,
+    "primary": "",
+    "globe": "earth"
+   }
+  ],
+  "credit": "Mt. Sopris"
+ },
+ "as-pass": {
+  "title": "File:Switchback on Colorado State Highway 82 east of Independence Pass.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Switchback_on_Colorado_State_Highway_82_east_of_Independence_Pass.jpg",
+  "original": "https://upload.wikimedia.org/wikipedia/commons/d/df/Switchback_on_Colorado_State_Highway_82_east_of_Independence_Pass.jpg",
+  "size": "2163x1635",
+  "artist": "Rick Kimpel (cropped and color-corrected by Daniel Case)",
+  "license": "CC BY-SA 2.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+  "date": "2006-06-01 15:12",
+  "desc": "Switchback along Colorado State Highway 82 on the eastern approach to Independence Pass .",
+  "coords": null,
+  "credit": "not everybody makes it"
+ },
+ "as-bus": {
+  "title": "File:Roaring Fork Transportation Authority (RFTA) Battery Electric Bus in Aspen, Colorado.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Roaring_Fork_Transportation_Authority_(RFTA)_Battery_Electric_Bus_in_Aspen,_Colorado.jpg",
+  "original": "https://upload.wikimedia.org/wikipedia/commons/6/6c/Roaring_Fork_Transportation_Authority_%28RFTA%29_Battery_Electric_Bus_in_Aspen%2C_Colorado.jpg",
+  "size": "799x534",
+  "artist": "Jtatsuno",
+  "license": "CC0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "date": "2025-02-03",
+  "desc": "Roaring Fork Transportation Authority (RFTA) Battery Electric Bus in Aspen, Colorado.",
+  "coords": null,
+  "credit": "Own work"
  }
 }
