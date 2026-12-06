@@ -137,3 +137,211 @@ add_action( "template_redirect", function() {
         }
     }
 }, 1 );
+
+/**
+ * Christmas 2026 closure banner (kitchen, 2026-12-06).
+ *
+ * Sitewide notice for Dec 23, 2026 9:00 PM ET through Dec 25, 2026 11:59 PM ET
+ * (America/New_York). Markup is always injected so Rocket's full-page cache
+ * cannot leave a stale show/hide decision in the HTML.
+ *
+ * Cache approach:
+ * - A server-only date check would be wrong on a cache hit: a page cached
+ *   on Dec 22 would hide the banner during the closing, and a page cached
+ *   on Dec 24 would keep showing it on Dec 26.
+ * - So the banner HTML/CSS/JS is always in the page. A tiny synchronous
+ *   script in <head> adds or removes the html.npcwoods-closed-xmas class
+ *   from Date.now() vs the ET window (and a session dismiss flag) before
+ *   first paint, so there is no layout shift under a stale cache.
+ * - The server also adds that class when it generates a page during the
+ *   real window, for visitors with JavaScript off on a fresh/uncached
+ *   response. The preview query flag is JS-only so a preview URL cannot
+ *   be stored as the cached default page.
+ * - Preview: append ?npcwoods_closure_preview=1 to force the banner on.
+ */
+function npcwoods_closure_banner_timezone() {
+	try {
+		return new DateTimeZone( 'America/New_York' );
+	} catch ( Exception $e ) {
+		if ( function_exists( 'wp_timezone' ) ) {
+			return wp_timezone();
+		}
+		return new DateTimeZone( 'UTC' );
+	}
+}
+
+/**
+ * True only during the real closing window. Does not honor the preview flag
+ * (that flag is client-side only, so it cannot poison Rocket's page cache).
+ */
+function npcwoods_closure_banner_window_active( $now = null ) {
+	$tz    = npcwoods_closure_banner_timezone();
+	$now   = $now instanceof DateTimeInterface ? $now : new DateTimeImmutable( 'now', $tz );
+	if ( $now->getTimezone()->getName() !== $tz->getName() ) {
+		$now = new DateTimeImmutable( $now->format( 'c' ) );
+		$now = $now->setTimezone( $tz );
+	}
+	$start = new DateTimeImmutable( '2026-12-23 21:00:00', $tz );
+	// Inclusive of 11:59 PM ET on Dec 25; hides at the first moment of Dec 26.
+	$end   = new DateTimeImmutable( '2026-12-26 00:00:00', $tz );
+	return ( $now >= $start && $now < $end );
+}
+
+function npcwoods_closure_banner_head_assets() {
+	// Markers NPCWOODS_CLOSURE_HEAD_START / NPCWOODS_CLOSURE_HEAD_END are
+	// used by scripts/build-vercel-preview-site.py (Vercel has no PHP).
+	return <<<'HTML'
+<!-- NPCWOODS_CLOSURE_HEAD_START -->
+<style id="npcwoods-closure-banner-css">
+.npcwoods-closure-banner{display:none;box-sizing:border-box;width:100%;max-width:100%;overflow:hidden;background:#f5a524;color:#111;border-bottom:1px solid #c48412;z-index:10050}
+html.npcwoods-closed-xmas .npcwoods-closure-banner{display:block}
+.npcwoods-closure-banner__inner{display:flex;align-items:center;gap:8px;box-sizing:border-box;width:100%;max-width:1120px;margin:0 auto;padding:8px 12px 8px 16px}
+.npcwoods-closure-banner__text{flex:1 1 auto;min-width:0;margin:0;font:600 14px/1.4 Inter,-apple-system,BlinkMacSystemFont,sans-serif;color:#111}
+.npcwoods-closure-banner__text a{color:#111;text-decoration:underline;text-underline-offset:2px;font-weight:700}
+.npcwoods-closure-banner__dismiss{flex:0 0 auto;appearance:none;-webkit-appearance:none;border:0;background:transparent;color:#111;width:44px;height:44px;margin:-6px -8px -6px 0;padding:0;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;border-radius:8px}
+.npcwoods-closure-banner__dismiss span{font-size:22px;line-height:1;font-weight:700}
+.npcwoods-closure-banner__dismiss:hover{background:rgba(0,0,0,0.08)}
+.npcwoods-closure-banner__dismiss:focus-visible{outline:2px solid #111;outline-offset:2px}
+@media (max-width:375px){
+.npcwoods-closure-banner__inner{padding:8px 8px 8px 12px;gap:4px}
+.npcwoods-closure-banner__text{font-size:13px}
+}
+</style>
+<script id="npcwoods-closure-banner-js">
+(function(){
+  var start=Date.parse("2026-12-23T21:00:00-05:00");
+  var end=Date.parse("2026-12-26T00:00:00-05:00");
+  var force=false;
+  try{force=/(?:^|[?&])npcwoods_closure_preview=1(?:&|$)/.test(location.search)}catch(e){}
+  var dismissed=false;
+  try{dismissed=sessionStorage.getItem("npcwoods-closure-banner-2026")==="1"}catch(e){}
+  var active=force||(Date.now()>=start&&Date.now()<end);
+  var root=document.documentElement;
+  if(active&&!dismissed)root.classList.add("npcwoods-closed-xmas");
+  else root.classList.remove("npcwoods-closed-xmas");
+  document.addEventListener("click",function(ev){
+    var t=ev.target;
+    if(!t||!t.closest)return;
+    if(!t.closest("[data-npcwoods-closure-dismiss]"))return;
+    ev.preventDefault();
+    try{sessionStorage.setItem("npcwoods-closure-banner-2026","1")}catch(e){}
+    root.classList.remove("npcwoods-closed-xmas");
+  });
+})();
+</script>
+<!-- NPCWOODS_CLOSURE_HEAD_END -->
+HTML;
+}
+
+function npcwoods_closure_banner_markup() {
+	return <<<'HTML'
+<!-- NPCWOODS_CLOSURE_BODY_START -->
+<div class="npcwoods-closure-banner" role="region" aria-label="Holiday closing notice">
+  <div class="npcwoods-closure-banner__inner">
+    <p class="npcwoods-closure-banner__text">Closed Christmas Eve and Christmas Day. Back Dec 26. If it's an emergency, <a href="tel:911">call 911</a>.</p>
+    <button type="button" class="npcwoods-closure-banner__dismiss" data-npcwoods-closure-dismiss aria-label="Dismiss holiday closing notice"><span aria-hidden="true">&times;</span></button>
+  </div>
+</div>
+<!-- NPCWOODS_CLOSURE_BODY_END -->
+HTML;
+}
+
+function npcwoods_closure_banner_inject_html( $html ) {
+	if ( ! is_string( $html ) || $html === '' ) {
+		return $html;
+	}
+	if ( strpos( $html, 'npcwoods-closure-banner' ) !== false ) {
+		return $html;
+	}
+	if ( ! preg_match( '/<html[\s>]/i', $html ) || ! preg_match( '/<head[\s>]/i', $html ) ) {
+		return $html;
+	}
+
+	$head = npcwoods_closure_banner_head_assets();
+	$body = npcwoods_closure_banner_markup();
+
+	if ( npcwoods_closure_banner_window_active() ) {
+		$html = preg_replace_callback(
+			'/<html(\s[^>]*)?>/i',
+			static function ( $m ) {
+				$tag = $m[0];
+				if ( preg_match( '/\sclass=(["\'])(.*?)\1/i', $tag, $cm ) ) {
+					$classes = trim( $cm[2] . ' npcwoods-closed-xmas' );
+					$tag     = preg_replace(
+						'/\sclass=(["\'])(.*?)\1/i',
+						' class=' . $cm[1] . $classes . $cm[1],
+						$tag,
+						1
+					);
+				} else {
+					$tag = preg_replace( '/^<html/i', '<html class="npcwoods-closed-xmas"', $tag, 1 );
+				}
+				return $tag;
+			},
+			$html,
+			1
+		);
+	}
+
+	if ( preg_match( '/<\/head>/i', $html ) ) {
+		$html = preg_replace( '/<\/head>/i', $head . '</head>', $html, 1 );
+	} elseif ( preg_match( '/<body(\s[^>]*)?>/i', $html ) ) {
+		// Homepage template historically has no </head>; place assets before <body>.
+		$html = preg_replace( '/<body(\s[^>]*)?>/i', $head . '$0', $html, 1 );
+	}
+
+	if ( preg_match( '/<a\b[^>]*\bclass=("[^"]*\bskip-link\b[^"]*"|\'[^\']*\bskip-link\b[^\']*\')[^>]*>.*?<\/a>/is', $html, $skip, PREG_OFFSET_CAPTURE ) ) {
+		$at   = $skip[0][1] + strlen( $skip[0][0] );
+		$html = substr( $html, 0, $at ) . $body . substr( $html, $at );
+	} elseif ( preg_match( '/<body(\s[^>]*)?>/i', $html ) ) {
+		$html = preg_replace( '/<body(\s[^>]*)?>/i', '$0' . $body, $html, 1 );
+	}
+
+	return $html;
+}
+
+function npcwoods_closure_banner_should_buffer() {
+	if ( is_admin() ) {
+		return false;
+	}
+	if ( function_exists( 'wp_doing_ajax' ) && wp_doing_ajax() ) {
+		return false;
+	}
+	if ( function_exists( 'wp_doing_cron' ) && wp_doing_cron() ) {
+		return false;
+	}
+	if ( defined( 'REST_REQUEST' ) && REST_REQUEST ) {
+		return false;
+	}
+	if ( defined( 'WP_CLI' ) && WP_CLI ) {
+		return false;
+	}
+	if ( function_exists( 'is_feed' ) && is_feed() ) {
+		return false;
+	}
+	if ( function_exists( 'is_robots' ) && is_robots() ) {
+		return false;
+	}
+	$uri  = isset( $_SERVER['REQUEST_URI'] ) ? (string) $_SERVER['REQUEST_URI'] : '';
+	$path = (string) parse_url( $uri, PHP_URL_PATH );
+	if ( preg_match( '#/(wp-admin|wp-login\.php|xmlrpc\.php|wp-cron\.php)(/|$)#', $path ) ) {
+		return false;
+	}
+	return true;
+}
+
+function npcwoods_closure_banner_buffer_callback( $html ) {
+	return npcwoods_closure_banner_inject_html( $html );
+}
+
+function npcwoods_closure_banner_start_buffer() {
+	if ( ! npcwoods_closure_banner_should_buffer() ) {
+		return;
+	}
+	if ( headers_sent() ) {
+		return;
+	}
+	ob_start( 'npcwoods_closure_banner_buffer_callback' );
+}
+
+add_action( 'template_redirect', 'npcwoods_closure_banner_start_buffer', 0 );
