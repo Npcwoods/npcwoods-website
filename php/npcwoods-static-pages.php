@@ -23,6 +23,7 @@ add_action( "template_redirect", function() {
         "/learn/mastitis/red-flags/" => "learn/mastitis/red-flags/index.html",
         "/learn/mastitis/keep-feeding/" => "learn/mastitis/keep-feeding/index.html",
         "/learn/mastitis/text-vs-in-person/" => "learn/mastitis/text-vs-in-person/index.html",
+        "/ski-trip-sick/" => "ski-trip-sick/index.html",
         "/ski-trip-sick/park-city-ut/" => "ski-trip-sick/park-city-ut/index.html",
         "/ski-trip-sick/breckenridge-co/" => "ski-trip-sick/breckenridge-co/index.html",
         "/ski-trip-sick/aspen-co/" => "ski-trip-sick/aspen-co/index.html",
