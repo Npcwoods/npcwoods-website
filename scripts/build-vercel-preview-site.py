@@ -79,6 +79,61 @@ def strip_php_template_header(html: str) -> str:
     return re.sub(r"^\s*<\?php.*?\?>\s*", "", html, flags=re.DOTALL)
 
 
+def strip_remaining_php(html: str) -> str:
+    """Remove leftover PHP from a stripped template so the static preview does not print it."""
+    return re.sub(r"<\?(?:php|=).*?\?>", "", html, flags=re.DOTALL)
+
+
+def extract_closure_banner_parts() -> tuple[str, str]:
+    """Pull the banner head/body snippets from the mu-plugin (single source of truth)."""
+    php = ROOT / "php" / "npcwoods-static-pages.php"
+    text = php.read_text(encoding="utf-8")
+    head_m = re.search(
+        r"<!-- NPCWOODS_CLOSURE_HEAD_START -->(.*)<!-- NPCWOODS_CLOSURE_HEAD_END -->",
+        text,
+        flags=re.S,
+    )
+    body_m = re.search(
+        r"<!-- NPCWOODS_CLOSURE_BODY_START -->(.*)<!-- NPCWOODS_CLOSURE_BODY_END -->",
+        text,
+        flags=re.S,
+    )
+    if not head_m or not body_m:
+        raise SystemExit("[fatal] closure banner markers missing in php/npcwoods-static-pages.php")
+    head = "<!-- NPCWOODS_CLOSURE_HEAD_START -->" + head_m.group(1) + "<!-- NPCWOODS_CLOSURE_HEAD_END -->"
+    body = "<!-- NPCWOODS_CLOSURE_BODY_START -->" + body_m.group(1) + "<!-- NPCWOODS_CLOSURE_BODY_END -->"
+    return head, body
+
+
+def inject_closure_banner(html: str, head: str, body: str) -> str:
+    """Insert the same sitewide banner the mu-plugin injects at request time.
+
+    Vercel serves static HTML, so PHP output buffering never runs here.
+    Visibility is still decided by the head script (ET window or
+    ?npcwoods_closure_preview=1).
+    """
+    if "npcwoods-closure-banner" in html:
+        return html
+    if not re.search(r"<html[\s>]", html, flags=re.I) or not re.search(r"<head[\s>]", html, flags=re.I):
+        return html
+    if re.search(r"</head>", html, flags=re.I):
+        html = re.sub(r"</head>", head + "</head>", html, count=1, flags=re.I)
+    elif re.search(r"<body(\s[^>]*)?>", html, flags=re.I):
+        # Homepage template historically has no </head>; place assets before <body>.
+        html = re.sub(r"<body(\s[^>]*)?>", lambda m: head + m.group(0), html, count=1, flags=re.I)
+    skip = re.search(
+        r"""<a\b[^>]*\bclass=("[^"]*\bskip-link\b[^"]*"|'[^']*\bskip-link\b[^']*')[^>]*>.*?</a>""",
+        html,
+        flags=re.I | re.S,
+    )
+    if skip:
+        at = skip.end()
+        html = html[:at] + body + html[at:]
+    elif re.search(r"<body(\s[^>]*)?>", html, flags=re.I):
+        html = re.sub(r"<body(\s[^>]*)?>", lambda m: m.group(0) + body, html, count=1, flags=re.I)
+    return html
+
+
 def route_for_index(root_name: str, source: Path) -> str | None:
     rel = source.relative_to(ROOT / root_name)
     if rel.name != "index.html":
@@ -117,10 +172,12 @@ def collect_pages(page_filters: set[str]) -> list[PageCopy]:
     return pages
 
 
-def copy_text_page(item: PageCopy, output: Path) -> None:
+def copy_text_page(item: PageCopy, output: Path, banner_parts: tuple[str, str] | None = None) -> None:
     text = item.source.read_text(encoding="utf-8", errors="replace")
     if item.source.suffix == ".php":
-        text = strip_php_template_header(text)
+        text = strip_remaining_php(strip_php_template_header(text))
+    if banner_parts:
+        text = inject_closure_banner(text, banner_parts[0], banner_parts[1])
     destination = output / item.destination
     destination.parent.mkdir(parents=True, exist_ok=True)
     destination.write_text(text, encoding="utf-8")
@@ -226,8 +283,9 @@ def main() -> int:
 
     clean_output(output)
 
+    banner_parts = extract_closure_banner_parts()
     for page in pages:
-        copy_text_page(page, output)
+        copy_text_page(page, output, banner_parts)
 
     copy_tree(ROOT / "assets", output / "assets")
     copy_tree(ROOT / "landing-pages" / "trust-video" / "assets", output / "trust-video" / "assets")
