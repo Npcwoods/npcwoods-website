@@ -221,6 +221,7 @@ window._fbq = window.fbq;
     <div class="stat"><div class="stat-n">14</div><div class="stat-l">States, including Florida by telehealth registration</div></div>
     <div class="stat"><div class="stat-n">By text</div><div class="stat-l">From the {p['stat_where']}</div></div>
   </div>
+  <p class="rx-fee-note" style="max-width:var(--max);margin:20px auto 0;text-align:center;font-size:14px;color:var(--muted)">If you need a prescription, you pay your pharmacy for it. That's separate from the $59.</p>
 </div>
 
 <!-- EEAT Byline -->
@@ -540,6 +541,9 @@ PARK_CITY = dict(
     altitude="Park City is about 7,000 feet up, and many lodges and rentals sit even higher. A mild headache and poor sleep the first night or two are common. Shortness of breath at rest, confusion, or a headache that keeps getting worse is not a text. That's 911 or the ER.",
     bottom_h="Sick in Park City? Keep the trip. Text me.",
     more=[('Utah telemedicine', 'https://npcwoods.com/utah-telemedicine/'),
+          ('Sick in Breckenridge', 'https://npcwoods.com/ski-trip-sick/breckenridge-co/'),
+          ('Sick in Aspen', 'https://npcwoods.com/ski-trip-sick/aspen-co/'),
+          ('All ski-trip pages', 'https://npcwoods.com/ski-trip-sick/'),
           ('Salt Lake ski day', 'https://npcwoods.com/salt-lake-ski-text-visit/'),
           ('Sick on vacation', 'https://npcwoods.com/sick-on-vacation-text-visit/'),
           ('Sinus infection', 'https://npcwoods.com/sinus-infection-treatment/'),
@@ -586,6 +590,9 @@ BRECK = dict(
     altitude="Breckenridge is about 9,600 feet up, and it's common to feel it the first night or two: a mild headache, poor sleep, and low energy. Shortness of breath at rest, confusion, stumbling, or a headache that keeps getting worse is not a text. That's 911 or the ER.",
     bottom_h="Sick in Breckenridge? Keep the trip. Text me.",
     more=[('Colorado telemedicine', 'https://npcwoods.com/colorado-telemedicine/'),
+          ('Sick in Park City', 'https://npcwoods.com/ski-trip-sick/park-city-ut/'),
+          ('Sick in Aspen', 'https://npcwoods.com/ski-trip-sick/aspen-co/'),
+          ('All ski-trip pages', 'https://npcwoods.com/ski-trip-sick/'),
           ('Sick on vacation', 'https://npcwoods.com/sick-on-vacation-text-visit/'),
           ('Travel telehealth', 'https://npcwoods.com/travel-telehealth-text-visit/'),
           ('Sinus infection', 'https://npcwoods.com/sinus-infection-treatment/'),
@@ -660,6 +667,9 @@ ASPEN = dict(
     altitude="Aspen is about 8,000 feet up, and many condos and hotels sit even a little higher. A mild headache and poor sleep the first night or two are common. Shortness of breath at rest, confusion, or a headache that keeps getting worse is not a text. That's 911 or the ER.",
     bottom_h="Sick in Aspen? Keep the trip. Text me.",
     more=[('Colorado telemedicine', 'https://npcwoods.com/colorado-telemedicine/'),
+          ('Sick in Park City', 'https://npcwoods.com/ski-trip-sick/park-city-ut/'),
+          ('Sick in Breckenridge', 'https://npcwoods.com/ski-trip-sick/breckenridge-co/'),
+          ('All ski-trip pages', 'https://npcwoods.com/ski-trip-sick/'),
           ('Sick on vacation', 'https://npcwoods.com/sick-on-vacation-text-visit/'),
           ('Travel telehealth', 'https://npcwoods.com/travel-telehealth-text-visit/'),
           ('Sinus infection', 'https://npcwoods.com/sinus-infection-treatment/'),
@@ -669,6 +679,211 @@ ASPEN = dict(
           ('Credentials', 'https://npcwoods.com/credentials/')],
 )
 
+
+def build_hub():
+    """/ski-trip-sick/ hub: same chassis, links to the three town pages (kitchen 2026-12-06)."""
+    url = "https://npcwoods.com/ski-trip-sick/"
+    og = "https://npcwoods.com/assets/img/share/ski-trip-sick-1200x630.jpg"
+    h1 = "Sick on a ski trip? Help is a text message away."
+    title = "Sick on a Ski Trip? Help Is a Text Message Away | NPCWoods"
+    desc = "Sick on a ski trip in Utah or Colorado? Text Chris Woods, a nurse practitioner, from the condo or hotel. $59 flat, only if he can treat you."
+    sms_body = "Hi Chris, I'm on a ski trip and I'd like to start a $59 visit."
+    body_sms = sms(sms_body)
+    towns = [
+        ("Sick in Park City?", "Utah", "park-city-ut", "Main Street, the condo, and a sore throat. Here is how a $59 text visit fits a Park City ski trip."),
+        ("Sick in Breckenridge?", "Colorado", "breckenridge-co", "Sinus pressure at 9,600 feet is no fun. Here is how a $59 text visit fits a Breckenridge ski trip."),
+        ("Sick in Aspen?", "Colorado", "aspen-co", "Back at the condo after the long drive in? Here is how a $59 text visit fits an Aspen ski trip."),
+    ]
+    biz_ld = {"@context": "https://schema.org", "@type": "MedicalBusiness", "@id": "https://npcwoods.com/#medical-business",
+              "name": "NPCWoods Telemedicine", "url": url, "telephone": "+14806394722", "priceRange": "$59",
+              "description": desc,
+              "areaServed": [{"@type": "State", "name": "Utah"}, {"@type": "State", "name": "Colorado"}],
+              "employee": {"@type": "Person", "name": "Chris Woods", "jobTitle": "Nurse Practitioner", "identifier": "1285125468",
+                           "url": "https://npcwoods.com/about/"}}
+    list_ld = {"@context": "https://schema.org", "@type": "CollectionPage", "url": url, "name": h1, "description": desc,
+               "lastReviewed": "2026-12-06", "image": og,
+               "reviewedBy": {"@type": "Person", "name": f"Chris Woods, {CRED}", "url": "https://npcwoods.com/credentials/"},
+               "mainEntity": {"@type": "ItemList", "itemListElement": [
+                   {"@type": "ListItem", "position": i + 1, "name": t, "url": f"https://npcwoods.com/ski-trip-sick/{sl}/"}
+                   for i, (t, _st, sl, _d) in enumerate(towns)]}}
+    crumb_ld = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://npcwoods.com/"},
+        {"@type": "ListItem", "position": 2, "name": "Sick on a ski trip", "item": url}]}
+    ld = '\n'.join(f'<script type="application/ld+json">\n{json.dumps(x, ensure_ascii=False)}\n</script>' for x in (biz_ld, list_ld, crumb_ld))
+    head = f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Health page: Meta Pixel, GTM, GA4, and Google Ads stay off (no BAA). The no-op fbq stub below keeps any injected pixel from loading. -->
+<script>
+window.fbq = function () {{}};
+window.fbq.queue = [];
+window.fbq.loaded = true;
+window.fbq.version = '2.0';
+window._fbq = window.fbq;
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{esc(title)}</title>
+<meta name="description" content="{esc(desc)}">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="{url}">
+<link rel="icon" type="image/jpeg" href="https://npcwoods.com/wp-content/uploads/2026/03/npcwoods-logo.jpg">
+<link rel="apple-touch-icon" href="https://npcwoods.com/wp-content/uploads/2026/03/npcwoods-logo.jpg">
+<meta property="og:title" content="{esc(h1)}">
+<meta property="og:description" content="{esc(desc)}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{url}">
+<meta property="og:site_name" content="NPCWoods Telemedicine">
+<meta property="og:image" content="{og}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sick on a ski trip? Help is a text message away. Chris Woods, nurse practitioner, $59 text visit.">
+<meta property="article:modified_time" content="2026-12-06T00:00:00-05:00">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{esc(h1)}">
+<meta name="twitter:description" content="{esc(desc)}">
+<meta name="twitter:image" content="{og}">
+{ld}
+{CHASSIS_CSS}{EXTRA_CSS}</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+"""
+    header = HEADER.replace('sms:4806394722?body=Hi%20Chris%2C%20I%27d%20like%20to%20start%20a%20%2459%20visit', body_sms)
+    hero = f"""
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-kicker">
+      <span class="hero-dot"></span>
+      $59 Flat &nbsp;·&nbsp; No Waiting Room &nbsp;·&nbsp; Utah &amp; Colorado
+    </div>
+    <h1>{esc(h1)}</h1>
+    <p class="hero-sub">Stuck in the condo with sinus pressure, a sore throat, or a kid with pink eye? Text me, Chris Woods, a nurse practitioner. $59 flat, no video, and you only pay if I can treat you.</p>
+    <div class="hero-actions">
+      <a href="{body_sms}" class="btn-primary npc-sms-cta">Text Us Now: {PHONE}</a>
+      <div class="npc-qr-cta" role="group" aria-label="Scan to text NPCWoods">
+        <div class="npc-qr-code" data-sms="{body_sms}" aria-hidden="true"></div>
+        <div class="npc-qr-meta">
+          <span class="npc-qr-label">Scan to Text Us</span>
+          <a class="npc-qr-phone" href="tel:+14806394722">{PHONE}</a>
+          <span class="npc-qr-sub">$59 flat fee &middot; text to start</span>
+        </div>
+      </div>
+      <a href="#towns" class="btn-ghost">Pick your ski town</a>
+    </div>
+    <div class="hero-trust">
+      <span>🔒 HIPAA-Compliant</span>
+      <span>⭐ 5.0 · 80+ Five-Star Google Reviews</span>
+      <span>📍 For people physically in Utah or Colorado</span>
+    </div>
+  </div>
+</section>
+"""
+    stats = """
+<!-- STATS BAND -->
+<div class="stats-band">
+  <div class="stats-inner">
+    <div class="stat"><div class="stat-n">$59</div><div class="stat-l">Flat, and only if I can treat you</div></div>
+    <div class="stat"><div class="stat-n">14</div><div class="stat-l">States, including Florida by telehealth registration</div></div>
+    <div class="stat"><div class="stat-n">By text</div><div class="stat-l">From the condo, hotel, or lodge</div></div>
+  </div>
+  <p class="rx-fee-note" style="max-width:var(--max);margin:20px auto 0;text-align:center;font-size:14px;color:var(--muted)">If you need a prescription, you pay your pharmacy for it. That's separate from the $59.</p>
+</div>
+"""
+    cards = '\n'.join(f"""      <article class="place-card">
+        <div class="pc-body">
+          <h3>{esc(t)}</h3>
+          <p><strong>{st} ski trip</strong></p>
+          <p>{d}</p>
+          <p><a class="btn-primary" style="display:inline-block;padding:12px 22px;font-size:15px" href="https://npcwoods.com/ski-trip-sick/{sl}/">See the {esc(t.replace('Sick in ', '').rstrip('?'))} page</a></p>
+        </div>
+      </article>""" for t, st, sl, d in towns)
+    pick = f"""
+<!-- TOWNS -->
+<main id="main">
+<section id="towns" class="section section-light dark-to-light">
+  <div class="section-inner">
+    <span class="section-kicker">Pick your ski town</span>
+    <h2 class="section-title">Where are you staying?</h2>
+    <p class="section-body">Each page shows how a text visit fits that town, which state I'm licensed in there, and when to skip the text and go in person. What matters is where you are during the visit.</p>
+    <div class="place-grid">
+{cards}
+    </div>
+  </div>
+</section>
+"""
+    er_items = '\n'.join(f'        <li>{x}</li>' for x in ER_ITEMS)
+    er = f"""
+<!-- ER WARNING -->
+<section id="er-warning" class="section section-white">
+  <div class="section-inner" style="max-width:740px;text-align:center">
+    <span class="section-kicker">Safety first</span>
+    <h2 class="section-title">When to call 911 or go to the ER instead</h2>
+    <p class="section-body" style="max-width:100%">I'm a nurse practitioner, not a salesman. If something serious is going on, I want you seen in person, not texting me.</p>
+    <div class="er-box" style="text-align:left">
+      <h3>⚠ Call 911 or go to the ER now if any of these apply:</h3>
+      <ul>
+{er_items}
+      </ul>
+    </div>
+    <p style="font-size:15px;color:var(--body);margin-top:20px;text-align:left"><strong>Injuries need in-person care.</strong> A text visit can't X-ray a wrist, check a knee, or look at a head injury. If you got hurt on the hill, get help from ski patrol, an ER, or an in-person clinic.</p>
+  </div>
+</section>
+"""
+    more_links = [('Utah telemedicine', 'https://npcwoods.com/utah-telemedicine/'),
+                  ('Colorado telemedicine', 'https://npcwoods.com/colorado-telemedicine/'),
+                  ('Sick on vacation', 'https://npcwoods.com/sick-on-vacation-text-visit/'),
+                  ('Travel telehealth', 'https://npcwoods.com/travel-telehealth-text-visit/'),
+                  ('Credentials', 'https://npcwoods.com/credentials/')]
+    more = ''.join(f'<a href="{u}" class="cross-link">{esc(t)}</a>' for t, u in more_links)
+    cross = f"""
+<!-- MORE -->
+<section class="section section-light">
+  <div class="section-inner" style="text-align:center">
+    <span class="section-kicker">Also helpful</span>
+    <h2 class="section-title" style="margin-bottom:8px">More for travelers</h2>
+    <div class="cross-wrap">{more}</div>
+  </div>
+</section>
+
+<!-- CLINICIAN LINE -->
+<div class="clinician-line" style="font-size:12px;line-height:1.6;">
+  Clinically reviewed by <strong>Chris Woods, {CRED}</strong>, double board-certified Nurse Practitioner.<br>
+  Licensed in 14 states, including Florida by telehealth registration (AZ, CO, CT, GA, ID, IA, MT, NV, NM, NC, OR, UT, WA, and FL TPAN3355). &bull; <a href="https://npcwoods.com/about/" style="color:var(--blue-bright);">About Chris</a> &bull; <a href="https://npcwoods.com/credentials/" style="color:var(--blue-bright);">Credentials</a>
+</div>
+
+</main>
+"""
+    bottom = f"""
+<!-- BOTTOM CTA -->
+<section class="bottom-cta">
+  <div class="bottom-cta-inner">
+    <h2>Sick on a ski trip? Keep the trip. Text me.</h2>
+    <p>Text me what's going on. $59 flat, and you only pay if I can treat you. A real nurse practitioner, not a chatbot, reads every message.</p>
+    <a href="{body_sms}" class="btn-primary npc-sms-cta" style="font-size:16px;padding:16px 32px">Text Us Now: {PHONE}</a>
+    <div class="npc-qr-cta" role="group" aria-label="Scan to text NPCWoods">
+      <div class="npc-qr-code" data-sms="{body_sms}" aria-hidden="true"></div>
+      <div class="npc-qr-meta">
+        <span class="npc-qr-label">Scan to Text Us</span>
+        <a class="npc-qr-phone" href="tel:+14806394722">{PHONE}</a>
+        <span class="npc-qr-sub">$59 flat fee &middot; text to start</span>
+      </div>
+    </div>
+    <div class="bottom-trust-line">
+      <span>🔒 HIPAA-Compliant &amp; Secure</span>
+      <span>📍 You must be in Utah or Colorado during the visit</span>
+      <span>🚫 No controlled substances</span>
+    </div>
+  </div>
+</section>
+"""
+    out = head + header + hero + stats + pick + er + cross + bottom + '\n' + FOOTER + '\n\n' + QR + '</body>\n</html>\n'
+    dest = REPO / 'landing-pages/ski-trip-sick/index.html'
+    dest.write_text(out, encoding='utf-8')
+    print('wrote', dest, len(out), 'bytes;', 'title', len(title), 'desc', len(desc))
+
+
 for P in (PARK_CITY, BRECK, ASPEN):
     P['faq'] = faq_for(P)
     build(P)
+build_hub()
