@@ -23,6 +23,8 @@ add_action( "template_redirect", function() {
         "/learn/mastitis/red-flags/" => "learn/mastitis/red-flags/index.html",
         "/learn/mastitis/keep-feeding/" => "learn/mastitis/keep-feeding/index.html",
         "/learn/mastitis/text-vs-in-person/" => "learn/mastitis/text-vs-in-person/index.html",
+        "/ski-trip-sick/park-city-ut/" => "ski-trip-sick/park-city-ut/index.html",
+        "/ski-trip-sick/breckenridge-co/" => "ski-trip-sick/breckenridge-co/index.html",
     );
     $req_path = trailingslashit( (string) parse_url( $_SERVER["REQUEST_URI"], PHP_URL_PATH ) );
     if ( isset( $path_map[ $req_path ] ) ) {
