@@ -962,10 +962,55 @@ html,body{max-width:100%}
 h1,h2,h3,p,li,a{overflow-wrap:break-word}
 </style>
 
-</head>
+<!-- NPCWOODS_CLOSURE_HEAD_START -->
+<style id="npcwoods-closure-banner-css">
+.npcwoods-closure-banner{display:none;box-sizing:border-box;width:100%;max-width:100%;overflow:hidden;background:#f5a524;color:#111;border-bottom:1px solid #c48412;z-index:10050}
+html.npcwoods-closed-xmas .npcwoods-closure-banner{display:block}
+.npcwoods-closure-banner__inner{display:flex;align-items:center;gap:8px;box-sizing:border-box;width:100%;max-width:1120px;margin:0 auto;padding:8px 12px 8px 16px}
+.npcwoods-closure-banner__text{flex:1 1 auto;min-width:0;margin:0;font:600 14px/1.4 Inter,-apple-system,BlinkMacSystemFont,sans-serif;color:#111}
+.npcwoods-closure-banner__text a{color:#111;text-decoration:underline;text-underline-offset:2px;font-weight:700}
+.npcwoods-closure-banner__dismiss{flex:0 0 auto;appearance:none;-webkit-appearance:none;border:0;background:transparent;color:#111;width:44px;height:44px;margin:-6px -8px -6px 0;padding:0;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;border-radius:8px}
+.npcwoods-closure-banner__dismiss span{font-size:22px;line-height:1;font-weight:700}
+.npcwoods-closure-banner__dismiss:hover{background:rgba(0,0,0,0.08)}
+.npcwoods-closure-banner__dismiss:focus-visible{outline:2px solid #111;outline-offset:2px}
+@media (max-width:375px){
+.npcwoods-closure-banner__inner{padding:8px 8px 8px 12px;gap:4px}
+.npcwoods-closure-banner__text{font-size:13px}
+}
+</style>
+<script id="npcwoods-closure-banner-js">
+(function(){
+  var start=Date.parse("2026-12-23T21:00:00-05:00");
+  var end=Date.parse("2026-12-26T00:00:00-05:00");
+  var force=false;
+  try{force=/(?:^|[?&])npcwoods_closure_preview=1(?:&|$)/.test(location.search)}catch(e){}
+  var dismissed=false;
+  try{dismissed=sessionStorage.getItem("npcwoods-closure-banner-2026")==="1"}catch(e){}
+  var active=force||(Date.now()>=start&&Date.now()<end);
+  var root=document.documentElement;
+  if(active&&!dismissed)root.classList.add("npcwoods-closed-xmas");
+  else root.classList.remove("npcwoods-closed-xmas");
+  document.addEventListener("click",function(ev){
+    var t=ev.target;
+    if(!t||!t.closest)return;
+    if(!t.closest("[data-npcwoods-closure-dismiss]"))return;
+    ev.preventDefault();
+    try{sessionStorage.setItem("npcwoods-closure-banner-2026","1")}catch(e){}
+    root.classList.remove("npcwoods-closed-xmas");
+  });
+})();
+</script>
+<!-- NPCWOODS_CLOSURE_HEAD_END --></head>
 <body>
 <img class="ghost-scene" src="coupeville-wharf.jpg" alt="" width="1600" height="1063" aria-hidden="true">
-<a class="skip-link" href="#main">Skip to content</a>
+<a class="skip-link" href="#main">Skip to content</a><!-- NPCWOODS_CLOSURE_BODY_START -->
+<div class="npcwoods-closure-banner" role="region" aria-label="Holiday closing notice">
+  <div class="npcwoods-closure-banner__inner">
+    <p class="npcwoods-closure-banner__text">Closed Christmas Eve and Christmas Day. Back Dec 26. If it's an emergency, <a href="tel:911">call 911</a>.</p>
+    <button type="button" class="npcwoods-closure-banner__dismiss" data-npcwoods-closure-dismiss aria-label="Dismiss holiday closing notice"><span aria-hidden="true">&times;</span></button>
+  </div>
+</div>
+<!-- NPCWOODS_CLOSURE_BODY_END -->
 <!-- ===== NPCWOODS SITE HEADER (Shared Component) ===== -->
 <!-- Copy this block into every page right after <body> -->
 <!-- Last updated: May 2026 — CSS/JS moved to external files -->
