@@ -230,6 +230,7 @@ uti-treatment/albuquerque-nm/search-safe
 uti-treatment/asheville-nc
 uti-treatment/atlanta-ga
 uti-treatment/augusta-ga
+uti-treatment/boise-id
 uti-treatment/burning-when-i-pee
 uti-treatment/canton-ga
 uti-treatment/chandler-az
