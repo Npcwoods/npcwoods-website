@@ -222,6 +222,7 @@ urgent-care-vs-text-visit-cobb-county
 urgent-care-vs-text-visit-phoenix-az
 utah-telemedicine
 uti-care
+uti-fast-without-urgent-care
 uti-treatment
 uti-treatment-online
 uti-treatment/albuquerque-nm

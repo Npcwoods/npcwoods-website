@@ -8,7 +8,13 @@
  * 2026-10-06: GA4 / Google tag REMOVED (HIPAA hard rule: no Google tags on the site).
  * Do not re-add any Google tag here.
  * Do not enqueue TT4 / wp-block-library on this template.
+ * 2026-12-07 (kitchen): title + meta description for "urgent care near me" (SEO brief 1).
+ * The <title> is printed by this template. The description and og:/twitter: title+description
+ * come from Yoast (wp_head) and are forced to page-63 text by php/npcwoods-faq-schema.php,
+ * so they are swapped here, on the captured wp_head output, and nowhere else.
  */
+$npcwoods_home_title = 'Urgent Care Near Me? $59 Text Visit with an NP | NPCWoods';
+$npcwoods_home_desc  = 'Telehealth urgent care by text with a nurse practitioner. $59 flat, no app, no video. 14 states, including Florida by telehealth registration.';
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -16,7 +22,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#05060a" />
-  <title>Urgent Care by Text, Wherever You Are | $59 Flat | NPCWoods</title>
+  <title><?php echo esc_html($npcwoods_home_title); ?></title>
   <link rel="icon" type="image/jpeg" href="https://npcwoods.com/wp-content/uploads/2026/03/npcwoods-logo.jpg" />
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/dm-serif-display-400.woff2" crossorigin />
   <link rel="preload" as="image" href="https://npcwoods.com/learn/glp1/assets/chris-cutout-600.webp?v=20261006arms" imagesrcset="https://npcwoods.com/learn/glp1/assets/chris-cutout-600.webp?v=20261006arms 600w, https://npcwoods.com/learn/glp1/assets/chris-cutout-900.webp?v=20261006arms 900w" imagesizes="(max-width: 360px) 244px, (max-width: 900px) 272px, (max-width: 1100px) 343px, 429px" fetchpriority="high" />
@@ -28,9 +34,19 @@ if (function_exists('wp_head')) {
     wp_head();
     $npcwoods_head = ob_get_clean();
     $npcwoods_head_clean = preg_replace('#<meta\s+(?:property|name)="(?:og:image(?::[a-z_]+)?|twitter:image(?::[a-z_]+)?)"[^>]*>\s*#i', '', $npcwoods_head);
+    // 2026-12-07: same trick for the text tags (Yoast still says the old homepage title/description).
+    if (is_string($npcwoods_head_clean)) {
+        $npcwoods_head_text = preg_replace('#<meta\s+(?:property|name)="(?:description|og:title|og:description|twitter:title|twitter:description)"[^>]*>\s*#i', '', $npcwoods_head_clean);
+        if (is_string($npcwoods_head_text)) { $npcwoods_head_clean = $npcwoods_head_text; }
+    }
     echo is_string($npcwoods_head_clean) ? $npcwoods_head_clean : $npcwoods_head;
 }
 ?>
+  <meta name="description" content="<?php echo esc_attr($npcwoods_home_desc); ?>" />
+  <meta property="og:title" content="<?php echo esc_attr($npcwoods_home_title); ?>" />
+  <meta property="og:description" content="<?php echo esc_attr($npcwoods_home_desc); ?>" />
+  <meta name="twitter:title" content="<?php echo esc_attr($npcwoods_home_title); ?>" />
+  <meta name="twitter:description" content="<?php echo esc_attr($npcwoods_home_desc); ?>" />
   <meta property="og:image" content="https://npcwoods.com/assets/img/share/home-1200x630.jpg" />
   <meta property="og:image:secure_url" content="https://npcwoods.com/assets/img/share/home-1200x630.jpg" />
   <meta property="og:image:type" content="image/jpeg" />
@@ -1371,6 +1387,7 @@ a{color:inherit}
   <p>Pay after you’re treated. If I can’t safely help you by text, I’ll tell you straight up — and you don’t pay a dime.</p>
   <a href="sms:4806394722?body=Hi%20Chris%2C%20I%27d%20like%20to%20start%20a%20%2459%20visit" class="btn-primary npc-sms-cta">Text Chris now</a>
   <p style="margin:18px 0 0;font-size:0.95rem;opacity:.9"><a href="https://npcwoods.com/cheap-urgent-care-no-%69nsurance/" style="color:inherit;text-decoration:underline;text-underline-offset:3px;font-weight:600">See how $59 compares to other online prices &rarr;</a></p>
+  <p style="margin:12px auto 0;max-width:560px;font-size:0.95rem;opacity:.9">Not sure whether to drive or text? See <a href="https://npcwoods.com/closest-urgent-care/" style="color:inherit;text-decoration:underline;text-underline-offset:3px;font-weight:600">the closest urgent care, answered</a>, <a href="https://npcwoods.com/telehealth-vs-urgent-care/" style="color:inherit;text-decoration:underline;text-underline-offset:3px;font-weight:600">telehealth vs. urgent care</a>, and <a href="https://npcwoods.com/urgent-care-price-guide/" style="color:inherit;text-decoration:underline;text-underline-offset:3px;font-weight:600">what urgent care costs out of pocket</a>.</p>
 </div>
 
 <!-- MEET CHRIS + real photo -->
