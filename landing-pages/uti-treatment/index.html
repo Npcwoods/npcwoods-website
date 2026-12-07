@@ -54,9 +54,12 @@ window._fbq = window.fbq;
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"MedicalWebPage","url":"https://npcwoods.com/uti-treatment/","about":{"@id":"https://npcwoods.com/uti-treatment/#condition"},"author":{"@type":"Person","name":"Chris Woods","jobTitle":"MSN, APRN, FNP-C, AGACNP-BC, double board-certified Nurse Practitioner","url":"https://npcwoods.com/about/"},"reviewedBy":{"@type":"Person","name":"Chris Woods, MSN, APRN, FNP-C, AGACNP-BC","url":"https://npcwoods.com/credentials/"},"datePublished":"2025-01-01","dateModified":"2026-06-24","lastReviewed":"2026-06-24","mainEntityOfPage":true,"isPartOf":{"@type":"WebSite","name":"NPCWoods"}}
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<!-- NPCWOODS_FONTS_START: self-hosted fonts, no Google Fonts round trip -->
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/dm-serif-display-400.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter-latin-var.woff2" crossorigin>
+<style id="npcwoods-fonts">@font-face{font-family:'DM Serif Display';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/dm-serif-display-400.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:400 900;font-display:swap;src:url(/assets/fonts/inter-latin-var.woff2) format('woff2')}</style>
+<!-- NPCWOODS_FONTS_END -->
 <style>
 :root {
   --bg: #05060a;
@@ -1822,7 +1825,7 @@ html.npcwoods-closed-xmas .npcwoods-closure-banner{display:block}
 
     <div class="npc-footer-trust">
       <a href="https://www.legitscript.com/websites/?checker_keywords=npcwoods.com" target="_blank" title="Verify LegitScript Approval for www.npcwoods.com" style="display:inline-block; margin-bottom:12px;">
-        <img src="https://static.legitscript.com/seals/45807860.png" alt="Verify Approval for www.npcwoods.com" width="73" height="79" />
+        <img src="/assets/img/legitscript-seal.png" alt="Verify Approval for www.npcwoods.com" width="73" height="79" loading="lazy" decoding="async" />
       </a><br>
       Reviewed by Chris Woods, MSN, APRN, FNP-C, AGACNP-BC. Double Board-Certified Nurse Practitioner<br>
       Licensed in 14 states, including Florida by telehealth registration (AZ, CO, CT, GA, ID, IA, MT, NV, NM, NC, OR, UT, WA, plus FL TPAN3355).<br>
@@ -1876,11 +1879,18 @@ document.querySelectorAll('.faq-q').forEach(q => {
 });
 </script>
 <!-- QR codes for desktop sms: CTAs -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
 <script>
 (function () {
+  // Desktop-only QR codes: the library loads only when a QR block is actually visible (phones never download it).
+  var SRC = 'https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';
+  var requested = false;
+  function qrShown() {
+    var c = document.querySelectorAll('.npc-qr-cta');
+    for (var i = 0; i < c.length; i++) { if (c[i].getClientRects().length) { return true; } }
+    return false;
+  }
   function buildQRs() {
-    if (typeof QRCode === 'undefined') { return setTimeout(buildQRs, 120); }
+    if (typeof QRCode === 'undefined') { return; }
     document.querySelectorAll('.npc-qr-code').forEach(function (el) {
       if (el.dataset.rendered) { return; }
       var sms = el.getAttribute('data-sms');
@@ -1896,8 +1906,20 @@ document.querySelectorAll('.faq-q').forEach(q => {
       el.dataset.rendered = '1';
     });
   }
-  if (document.readyState !== 'loading') { buildQRs(); }
-  else { document.addEventListener('DOMContentLoaded', buildQRs); }
+  function maybeLoad() {
+    if (requested || !qrShown()) { return; }
+    requested = true;
+    var s = document.createElement('script');
+    s.src = SRC; s.async = true; s.onload = buildQRs;
+    document.head.appendChild(s);
+  }
+  function whenIdle() {
+    if (window.requestIdleCallback) { window.requestIdleCallback(maybeLoad, { timeout: 2500 }); }
+    else { setTimeout(maybeLoad, 1200); }
+  }
+  if (document.readyState === 'complete') { whenIdle(); }
+  else { window.addEventListener('load', whenIdle); }
+  window.addEventListener('resize', function () { if (!requested) { maybeLoad(); } });
 })();
 </script>
 <!-- NPCWoods Tracking: tracking.js -->
