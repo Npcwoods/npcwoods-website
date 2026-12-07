@@ -68,6 +68,24 @@ body { margin:0; background:#F7F8FA; color:#1A1A2E; font-family: Inter, -apple-s
 .npc-next { background:#fff; border:1px solid #E6DED3; border-radius:14px; padding:22px 24px; margin:24px 0 40px; }
 .npc-plate .npc-body .npc-next .npc-next-h { font-size:13px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:#3B3B52; margin:0 0 12px; }
 .npc-next ol { margin:0 !important; line-height:1.7; color:#1A1A2E; }
+.npc-compare-wrap { margin: 0 0 18px; overflow-x: auto; }
+.npc-compare { width: 100%; border-collapse: collapse; font-size: 0.95rem; background: #fff; }
+.npc-compare caption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.npc-compare th, .npc-compare td { border: 1px solid #E6DED3; padding: 12px 14px; text-align: left; vertical-align: top; }
+.npc-compare thead th { background: #1A1A2E; color: #fff; font-weight: 700; }
+.npc-compare tbody th { background: #F6F3EE; color: #1A1A2E; font-weight: 700; width: 22%; }
+.npc-compare .npc-us { background: #EEF4FF; }
+@media (max-width: 640px) {
+  .npc-compare-wrap { overflow: visible; }
+  .npc-compare, .npc-compare thead, .npc-compare tbody, .npc-compare tr, .npc-compare th, .npc-compare td { display: block; width: 100%; box-sizing: border-box; }
+  .npc-compare { border: 0; }
+  .npc-compare thead { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .npc-compare tbody th { display: block; width: 100%; background: #1A1A2E; color: #fff; border: 0; padding: 12px 14px; }
+  .npc-compare tbody tr { margin: 0 0 14px; border: 1px solid #E6DED3; border-radius: 14px; overflow: hidden; background: #fff; }
+  .npc-compare tbody td { border: 0; border-top: 1px solid #E6DED3; }
+  .npc-compare tbody td:before { content: attr(data-label); display: block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #2563EB; margin-bottom: 4px; }
+  .npc-compare tbody td.npc-us { background: #EEF4FF; }
+}
 .npc-signoff { margin-top: 36px; color:#6B6B7B; font-size: 0.9rem; }
 </style>
 <script type="application/ld+json">
@@ -487,33 +505,63 @@ html.npcwoods-closed-xmas .npcwoods-closure-banner{display:block}
 </ul>
 </aside>
 <h2 id="can-i-go">Can I go to urgent care for a UTI?</h2>
-<p>Yes. A clinic can examine you and test your urine in person, which a text visit cannot. The trade-off is the drive and the wait, and the wait can be longer than the visit itself. If you are weighing the cost, here is <a href="https://npcwoods.com/urgent-care-price-guide/">what urgent care costs out of pocket</a>.</p>
+<p>Yes. People go to urgent care for UTI symptoms every day. Clinics can review your history, and many will do a urine test on site. That is a reasonable door when you want an in-person visit, or when something in your story needs a room and a sample.</p>
+<p>It is not the only same-day door. If your symptoms are typical &mdash; burning, urgency, going often &mdash; and you have none of the red flags in the list below, a licensed nurse practitioner can often review those symptoms by text and start a plan the same day. $59 flat. You pay only if Chris can treat you. If the story is not a simple bladder UTI, he will send you in person and you will not be charged for that honesty.</p>
 <h2 id="which-fits">Urgent care, ER, or a text visit for a UTI: which fits?</h2>
-<ul>
-<li><strong>Urgent care</strong> fits if you want an in-person exam or a urine test today, or you are not sure what is going on.</li>
-<li><strong>The ER</strong> fits if you have a fever with shaking chills, trouble breathing, confusion, or you feel very sick.</li>
-<li><strong>A text visit</strong> fits if your symptoms are the usual ones and none of the red flags below fit you. $59 flat, no drive.</li>
-</ul>
+<div class="npc-compare-wrap">
+<table class="npc-compare">
+<caption>When urgent care, the ER, or a $59 text visit fits for UTI symptoms</caption>
+<thead>
+<tr>
+<th scope="col">Compare</th>
+<th scope="col">Urgent care</th>
+<th scope="col">ER</th>
+<th scope="col">NPCWoods text visit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">When it fits</th>
+<td data-label="Urgent care">Typical UTI symptoms, and you want an in-person visit or a urine test</td>
+<td data-label="ER">Trouble breathing, confusion, or a fever with shaking chills &mdash; call 911</td>
+<td class="npc-us" data-label="NPCWoods text visit">Typical UTI symptoms, no red flags, and you want a same-day plan from home</td>
+</tr>
+<tr>
+<th scope="row">What you do</th>
+<td data-label="Urgent care">Drive, check in, wait</td>
+<td data-label="ER">Call 911 or go now</td>
+<td class="npc-us" data-label="NPCWoods text visit">Text <a href="sms:4806394722">(480) 639-4722</a></td>
+</tr>
+<tr>
+<th scope="row">Cost</th>
+<td data-label="Urgent care">Varies; see <a href="https://npcwoods.com/urgent-care-price-guide/">what urgent care costs out of pocket</a></td>
+<td data-label="ER">Often much higher</td>
+<td class="npc-us" data-label="NPCWoods text visit">$59 flat. You pay only if Chris can treat you</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>More on cash prices: <a href="https://npcwoods.com/urgent-care-price-guide/">what urgent care costs out of pocket</a>. If you are not sure which door you are on, start with the red-flag list below. When in doubt, go in person.</p>
 <h2 id="same-day">UTI same-day treatment: what the day looks like by text</h2>
-<ol>
-<li><strong>You text.</strong> Tell Chris your symptoms, how long they have lasted, and which state you are in.</li>
-<li><strong>He asks follow-ups.</strong> Fever, back or side pain, pregnancy, and past UTIs come first.</li>
-<li><strong>You get a plan.</strong> If a text visit is safe, the plan can start the same day. If medicine is appropriate, it goes to your pharmacy. That is not promised, and if text is not safe, he says so and you do not pay.</li>
-</ol>
-<p>Learn more: <a href="https://npcwoods.com/uti-treatment/">UTI treatment by text, $59</a> and <a href="https://npcwoods.com/uti-treatment/how-fast-do-uti-antibiotics-work/">how fast UTI treatment works</a>.</p>
+<p>Same-day treatment means a plan can start today, not that every case is safe by text, and not that medicine is promised. Here is the day: you text Chris Woods, a nurse practitioner, at <a href="sms:4806394722">(480) 639-4722</a> from a state he can treat. He asks a few questions. If a text visit is safe, you get a plan the same day. If medicine is appropriate, it goes electronically to the pharmacy you name. If text care is not safe, he will say so and point you to in-person care. $59 flat, and you pay only if he can treat you.</p>
+<p>For timing after a plan starts, see <a href="https://npcwoods.com/uti-treatment/how-fast-do-uti-antibiotics-work/">how fast UTI treatment works</a>.</p>
 <h2 id="er">Go to the ER or call 911 instead if&hellip;</h2>
+<p>Most UTIs stay in the bladder and can wait for a same-day plan. A few cannot. Call 911 or go to the ER for trouble breathing, confusion, or a fever with shaking chills. Get in-person care the same day for back or side pain, vomiting you can't stop, or symptoms during pregnancy. For the difference between a bladder UTI and a kidney infection, see <a href="https://npcwoods.com/learn/uti/bladder-vs-kidney/">bladder vs. kidney infection</a>.</p>
 <div class="npc-red">
 <ul>
-<li>You have a fever over 101&deg;F</li>
-<li>You have shaking chills</li>
-<li>You have back or side pain</li>
-<li>You are vomiting and can't stop</li>
-<li>You feel confused</li>
-<li>You have trouble breathing</li>
-<li>You are pregnant and have symptoms</li>
+<li>Fever over 101&deg;F</li>
+<li>Shaking chills</li>
+<li>Back or side pain</li>
+<li>Vomiting you can't stop</li>
+<li>Blood in your urine with severe pain</li>
+<li>Symptoms that are getting worse fast</li>
+<li>Trouble breathing</li>
+<li>Confusion</li>
+<li>Symptoms during pregnancy</li>
 </ul>
 </div>
-<p>These can mean the infection has moved to your kidneys, which needs a different level of care than a simple bladder UTI. See <a href="https://npcwoods.com/learn/uti/bladder-vs-kidney/">bladder vs. kidney infection</a>.</p>
+<h2 id="without-urgent-care">Who offers UTI treatment without an urgent care visit?</h2>
+<p>NPCWoods does, when the visit is safe by text. It is a $59 flat text visit with Chris Woods, MSN, APRN, FNP-C, AGACNP-BC, a nurse practitioner, in 14 states, including Florida by telehealth registration. You must be physically in a state he can treat at the time of the visit. A consult does not guarantee medicine. For the full UTI offer, see <a href="https://npcwoods.com/uti-treatment/">UTI treatment by text, $59</a>.</p>
 <h2 id="seven-steps">Seven steps while you wait</h2>
 <h3>1. Flag the symptoms early</h3>
 <p>The sooner you act, the sooner you feel better. Classic UTI symptoms include:</p>
