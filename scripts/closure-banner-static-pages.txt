@@ -2,7 +2,7 @@
 # deploy.py --manifest format (paths relative to landing-pages/, falling back to html/).
 # Excluded on purpose: pay, thank-you, homepage-redesign-preview, pages whose live HTML differs from git
 # (affordable-telemedicine-arizona-no-insurance, conditions/albuterol-inhaler-refill-preview, conditions/poison-ivy-treatment),
-# pages WordPress renders (PHP buffer covers: privacy-policy, medical-disclaimer, urgent-care-price-guide, when-to-see-provider-for-uti),
+# pages WordPress still renders (PHP buffer covers: privacy-policy, medical-disclaimer, when-to-see-provider-for-uti),
 # the homepage (PHP template, covered), and 404 ads-hipaa-inspect.
 # Also excluded: services, healthcare-contact (fixed header sits on top of the banner) and path-visit (fixed full-screen canvas paints over it).
 # Also excluded by Chris (2026-12-06 5:15 PM ET): the start-* ad landers (start-dental, start-sinus, start-uri, start-uti) stay untouched on live.
@@ -215,6 +215,7 @@ torrance-county-text-visit
 travel-telehealth-text-visit
 trust-video
 urgent-care-cost
+urgent-care-price-guide
 urgent-care-in-your-pocket
 urgent-care-line-marietta-ga
 urgent-care-near-me-cherokee-county

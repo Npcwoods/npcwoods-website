@@ -975,15 +975,60 @@ img{display:block;max-width:100%}
   .src-table td[data-label]::before{content:attr(data-label);display:block;font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#6e6e73}
 }
 </style>
-</head>
+<!-- NPCWOODS_CLOSURE_HEAD_START -->
+<style id="npcwoods-closure-banner-css">
+.npcwoods-closure-banner{display:none;box-sizing:border-box;width:100%;max-width:100%;overflow:hidden;background:#f5a524;color:#111;border-bottom:1px solid #c48412;z-index:10050}
+html.npcwoods-closed-xmas .npcwoods-closure-banner{display:block}
+.npcwoods-closure-banner__inner{display:flex;align-items:center;gap:8px;box-sizing:border-box;width:100%;max-width:1120px;margin:0 auto;padding:8px 12px 8px 16px}
+.npcwoods-closure-banner__text{flex:1 1 auto;min-width:0;margin:0;font:600 14px/1.4 Inter,-apple-system,BlinkMacSystemFont,sans-serif;color:#111}
+.npcwoods-closure-banner__text a{color:#111;text-decoration:underline;text-underline-offset:2px;font-weight:700}
+.npcwoods-closure-banner__dismiss{flex:0 0 auto;appearance:none;-webkit-appearance:none;border:0;background:transparent;color:#111;width:44px;height:44px;margin:-6px -8px -6px 0;padding:0;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;border-radius:8px}
+.npcwoods-closure-banner__dismiss span{font-size:22px;line-height:1;font-weight:700}
+.npcwoods-closure-banner__dismiss:hover{background:rgba(0,0,0,0.08)}
+.npcwoods-closure-banner__dismiss:focus-visible{outline:2px solid #111;outline-offset:2px}
+@media (max-width:375px){
+.npcwoods-closure-banner__inner{padding:8px 8px 8px 12px;gap:4px}
+.npcwoods-closure-banner__text{font-size:13px}
+}
+</style>
+<script id="npcwoods-closure-banner-js">
+(function(){
+  var start=Date.parse("2026-12-23T21:00:00-05:00");
+  var end=Date.parse("2026-12-26T00:00:00-05:00");
+  var force=false;
+  try{force=/(?:^|[?&])npcwoods_closure_preview=1(?:&|$)/.test(location.search)}catch(e){}
+  var dismissed=false;
+  try{dismissed=sessionStorage.getItem("npcwoods-closure-banner-2026")==="1"}catch(e){}
+  var active=force||(Date.now()>=start&&Date.now()<end);
+  var root=document.documentElement;
+  if(active&&!dismissed)root.classList.add("npcwoods-closed-xmas");
+  else root.classList.remove("npcwoods-closed-xmas");
+  document.addEventListener("click",function(ev){
+    var t=ev.target;
+    if(!t||!t.closest)return;
+    if(!t.closest("[data-npcwoods-closure-dismiss]"))return;
+    ev.preventDefault();
+    try{sessionStorage.setItem("npcwoods-closure-banner-2026","1")}catch(e){}
+    root.classList.remove("npcwoods-closed-xmas");
+  });
+})();
+</script>
+<!-- NPCWOODS_CLOSURE_HEAD_END --></head>
 <body>
-<a class="skip-link" href="#main">Skip to content</a>
+<a class="skip-link" href="#main">Skip to content</a><!-- NPCWOODS_CLOSURE_BODY_START -->
+<div class="npcwoods-closure-banner" role="region" aria-label="Holiday closing notice">
+  <div class="npcwoods-closure-banner__inner">
+    <p class="npcwoods-closure-banner__text">Closed Christmas Eve and Christmas Day. Back Dec 26. If it's an emergency, <a href="tel:911">call 911</a>.</p>
+    <button type="button" class="npcwoods-closure-banner__dismiss" data-npcwoods-closure-dismiss aria-label="Dismiss holiday closing notice"><span aria-hidden="true">&times;</span></button>
+  </div>
+</div>
+<!-- NPCWOODS_CLOSURE_BODY_END -->
 
 
 <!-- ===== SHARED HEADER INCLUDED EXACTLY (per page-build/SKILL.md from html/shared/header-snippet.html) ===== -->
 <!-- ===== NPCWOODS SITE HEADER (Shared Component) ===== -->
 <!-- Copy this block into every page right after <body> -->
-<!-- Last updated: May 2026 — CSS/JS moved to external files -->
+<!-- Last updated: 2026-10-15 — menu panel now comes from /assets/js/npc-menu.js -->
 
 <!-- Shared site-wide stylesheet (nav, footer, reviews, save-contact) -->
 <link rel="stylesheet" href="/assets/css/site.css">
@@ -1067,141 +1112,18 @@ img{display:block;max-width:100%}
       </li>
     </ul>
 
-    <button class="npc-nav-toggle" id="npcHamburger" aria-label="Open menu" aria-expanded="false">
+    <button type="button" class="npc-nav-toggle" id="npcHamburger" aria-label="Open menu" aria-expanded="false" aria-controls="npcMenu">
       <span></span><span></span><span></span>
     </button>
   </div>
 </nav>
 
-<!-- Slide-out overlay -->
-<div class="npc-menu-overlay" id="npcOverlay"></div>
-
-<!-- Slide-out navigation panel -->
-<div class="npc-slide-panel" id="npcSlidePanel" role="dialog" aria-label="Navigation menu">
-  <div class="npc-panel-header">
-    <div class="npc-panel-logo">
-      <img src="https://npcwoods.com/wp-content/uploads/2026/04/chris-woods-headshot-160.webp" alt="NPCWoods">
-      NPCWoods
-    </div>
-    <button class="npc-panel-close" id="npcPanelClose" aria-label="Close menu">
-      <svg><use href="#npc-icon-x"/></svg>
-    </button>
-  </div>
-  <div class="npc-panel-body">
-
-    <!-- Navigate -->
-    <div class="npc-panel-section">
-      <div class="npc-panel-section-label">Navigate</div>
-      <a href="https://npcwoods.com/how-it-works/" class="npc-panel-link">
-        <div class="npc-panel-link-icon"><svg><use href="#npc-icon-zap"/></svg></div>
-        <div class="npc-panel-link-text">How It Works<div class="npc-panel-link-sub">3 simple steps to care</div></div>
-        <svg class="npc-panel-link-arrow" width="16" height="16"><use href="#npc-icon-chevron"/></svg>
-      </a>
-      <a href="https://npcwoods.com/pricing/" class="npc-panel-link">
-        <div class="npc-panel-link-icon"><svg><use href="#npc-icon-list"/></svg></div>
-        <div class="npc-panel-link-text">Pricing<div class="npc-panel-link-sub">$59 flat fee, one price, one promise</div></div>
-        <svg class="npc-panel-link-arrow" width="16" height="16"><use href="#npc-icon-chevron"/></svg>
-      </a>
-      <a href="https://npcwoods.com/credentials/" class="npc-panel-link">
-        <div class="npc-panel-link-icon"><svg><use href="#npc-icon-shield"/></svg></div>
-        <div class="npc-panel-link-text">Credentials<div class="npc-panel-link-sub">NPI, board cert, 14 states, including Florida by telehealth registration</div></div>
-        <svg class="npc-panel-link-arrow" width="16" height="16"><use href="#npc-icon-chevron"/></svg>
-      </a>
-      <a href="https://npcwoods.com/conditions/" class="npc-panel-link">
-        <div class="npc-panel-link-icon"><svg><use href="#npc-icon-heart"/></svg></div>
-        <div class="npc-panel-link-text">Conditions We Treat<div class="npc-panel-link-sub">UTI, sinus, strep &amp; more</div></div>
-        <svg class="npc-panel-link-arrow" width="16" height="16"><use href="#npc-icon-chevron"/></svg>
-      </a>
-      <a href="https://npcwoods.com/learn/" class="npc-panel-link">
-        <div class="npc-panel-link-icon"><svg><use href="#npc-icon-list"/></svg></div>
-        <div class="npc-panel-link-text">After Your Visit<div class="npc-panel-link-sub">Patient education library</div></div>
-        <svg class="npc-panel-link-arrow" width="16" height="16"><use href="#npc-icon-chevron"/></svg>
-      </a>
-      <a href="https://npcwoods.com/blog/" class="npc-panel-link">
-        <div class="npc-panel-link-icon"><svg><use href="#npc-icon-list"/></svg></div>
-        <div class="npc-panel-link-text">Blog<div class="npc-panel-link-sub">Health tips &amp; insights</div></div>
-        <svg class="npc-panel-link-arrow" width="16" height="16"><use href="#npc-icon-chevron"/></svg>
-      </a>
-      <a href="https://npcwoods.com/about/" class="npc-panel-link">
-        <div class="npc-panel-link-icon"><svg><use href="#npc-icon-user"/></svg></div>
-        <div class="npc-panel-link-text">About Chris<div class="npc-panel-link-sub">MSN, APRN, FNP-C, AGACNP-BC, double board-certified</div></div>
-        <svg class="npc-panel-link-arrow" width="16" height="16"><use href="#npc-icon-chevron"/></svg>
-      </a>
-    </div>
-
-    <div class="npc-panel-divider"></div>
-
-    <!-- States We Serve -->
-    <div class="npc-panel-section">
-      <div class="npc-panel-section-label">States We Serve</div>
-      <div class="npc-states-grid">
-        <a href="https://npcwoods.com/arizona-telemedicine/" class="npc-state-link"><span class="npc-state-dot"></span> Arizona</a>
-        <a href="https://npcwoods.com/colorado-telemedicine/" class="npc-state-link"><span class="npc-state-dot"></span> Colorado</a>
-        <a href="https://npcwoods.com/credentials/#connecticut" class="npc-state-link"><span class="npc-state-dot"></span> Connecticut</a>
-        <a href="https://npcwoods.com/georgia-telemedicine/" class="npc-state-link"><span class="npc-state-dot"></span> Georgia</a>
-        <a href="https://npcwoods.com/idaho-telemedicine/" class="npc-state-link"><span class="npc-state-dot"></span> Idaho</a>
-        <a href="https://npcwoods.com/iowa-telemedicine/" class="npc-state-link"><span class="npc-state-dot"></span> Iowa</a>
-        <a href="https://npcwoods.com/montana-telemedicine/" class="npc-state-link"><span class="npc-state-dot"></span> Montana</a>
-        <a href="https://npcwoods.com/nevada-telemedicine/" class="npc-state-link"><span class="npc-state-dot"></span> Nevada</a>
-        <a href="https://npcwoods.com/new-mexico-telemedicine/" class="npc-state-link"><span class="npc-state-dot"></span> New Mexico</a>
-        <a href="https://npcwoods.com/north-carolina-telemedicine/" class="npc-state-link"><span class="npc-state-dot"></span> North Carolina</a>
-        <a href="https://npcwoods.com/oregon-telemedicine/" class="npc-state-link"><span class="npc-state-dot"></span> Oregon</a>
-        <a href="https://npcwoods.com/utah-telemedicine/" class="npc-state-link"><span class="npc-state-dot"></span> Utah</a>
-        <a href="https://npcwoods.com/washington-telemedicine/" class="npc-state-link"><span class="npc-state-dot"></span> Washington</a>
-        <a href="https://mqa-internet.doh.state.fl.us/MQASearchServices/Telehealth/LicenseVerification?LicInd=4155&amp;Procde=9603" class="npc-state-link" target="_blank" rel="noopener"><span class="npc-state-dot"></span> Florida (telehealth registration)</a>
-      </div>
-    </div>
-
-    <div class="npc-panel-divider"></div>
-
-    <!-- Common Services -->
-    <div class="npc-panel-section">
-      <div class="npc-panel-section-label">Common Services</div>
-      <a href="https://npcwoods.com/uti-treatment/" class="npc-panel-link">
-        <div class="npc-panel-link-icon"><svg><use href="#npc-icon-pill"/></svg></div>
-        <div class="npc-panel-link-text">UTI Treatment</div>
-        <svg class="npc-panel-link-arrow" width="16" height="16"><use href="#npc-icon-chevron"/></svg>
-      </a>
-      <a href="https://npcwoods.com/sinus-infection-treatment/" class="npc-panel-link">
-        <div class="npc-panel-link-icon"><svg><use href="#npc-icon-heart"/></svg></div>
-        <div class="npc-panel-link-text">Sinus Infection</div>
-        <svg class="npc-panel-link-arrow" width="16" height="16"><use href="#npc-icon-chevron"/></svg>
-      </a>
-      <a href="https://npcwoods.com/dental-pain/" class="npc-panel-link">
-        <div class="npc-panel-link-icon"><svg><use href="#npc-icon-heart"/></svg></div>
-        <div class="npc-panel-link-text">Dental Pain Relief</div>
-        <svg class="npc-panel-link-arrow" width="16" height="16"><use href="#npc-icon-chevron"/></svg>
-      </a>
-      <a href="https://npcwoods.com/conditions/" class="npc-panel-link">
-        <div class="npc-panel-link-icon"><svg><use href="#npc-icon-list"/></svg></div>
-        <div class="npc-panel-link-text">All Conditions<div class="npc-panel-link-sub">Full list of what we treat</div></div>
-        <svg class="npc-panel-link-arrow" width="16" height="16"><use href="#npc-icon-chevron"/></svg>
-      </a>
-    </div>
-
-    <div class="npc-panel-divider"></div>
-
-    <!-- Get Care Now -->
-    <div class="npc-panel-section">
-      <div class="npc-panel-section-label">Get Care Now</div>
-      <a href="sms:4806394722?body=Hi%20Chris%2C%20I%27d%20like%20to%20start%20a%20%2459%20visit" class="npc-panel-cta">
-        <svg><use href="#npc-icon-message"/></svg>
-        Text Chris. Start My $59 Visit
-      </a>
-      <a href="sms:4806394722?body=Hi%20Chris%2C%20I%27d%20like%20to%20ask%20about%20a%20%2459%20visit." class="npc-panel-phone">
-        <div class="npc-panel-phone-icon"><svg><use href="#npc-icon-phone"/></svg></div>
-        <div class="npc-panel-link-text">Text (480) 639-4722<div class="npc-panel-link-sub">Same number, real practice</div></div>
-      </a>
-    </div>
-
-  </div>
-</div>
-<main id="main">
-
+<!-- Slide-out menu panel: rendered by /assets/js/npc-menu.js (loaded by site.js).
+     Do NOT paste panel markup here or on pages. Edit the MENU list in npc-menu.js. -->
 
 <!-- Shared site-wide JavaScript (nav, CWV, save-contact, fade-in) -->
 <script src="/assets/js/site.js" defer></script>
-<!-- ===== END SHARED HEADER ===== -->
+<!-- ===== END SITE HEADER ===== -->
 <!-- HERO -->
 <section class="hero">
   <div class="hero-inner hero-split">
@@ -1616,7 +1538,7 @@ img{display:block;max-width:100%}
 <!-- Copy of html/shared/footer-snippet.html -->
 <!-- ===== NPCWOODS SITE FOOTER (Shared Component) ===== -->
 <!-- Copy this block into every page before </body> -->
-<!-- Last updated: May 2026 — CSS moved to /assets/css/site.css -->
+<!-- Last updated: August 2026 — CSS moved to /assets/css/site.css -->
 
 <footer class="npc-site-footer">
   <div class="npc-footer-inner">
@@ -1684,6 +1606,7 @@ img{display:block;max-width:100%}
           <li><a href="https://npcwoods.com/learn/">Patient Education</a></li>
           <li><a href="https://npcwoods.com/medications/">Medications</a></li>
           <li><a href="https://npcwoods.com/blog/">Blog</a></li>
+          <li><a href="https://npcwoods.com/employers/">For Employers</a></li>
           <li><a href="https://npcwoods.com/sitemap/">Site Map</a></li>
         </ul>
       </div>
@@ -1699,12 +1622,13 @@ img{display:block;max-width:100%}
 
     <div class="npc-footer-trust">
       <a href="https://www.legitscript.com/websites/?checker_keywords=npcwoods.com" target="_blank" title="Verify LegitScript Approval for www.npcwoods.com" style="display:inline-block; margin-bottom:12px;">
-        <img src="https://static.legitscript.com/seals/45807860.png" alt="Verify Approval for www.npcwoods.com" width="73" height="79" />
+        <img src="/assets/img/legitscript-seal.png" alt="Verify Approval for www.npcwoods.com" width="73" height="79" loading="lazy" decoding="async" />
       </a><br>
       Reviewed by Chris Woods, MSN, APRN, FNP-C, AGACNP-BC. Double Board-Certified Nurse Practitioner<br>
       Licensed in 14 states, including Florida by telehealth registration (AZ, CO, CT, GA, ID, IA, MT, NV, NM, NC, OR, UT, WA, plus FL TPAN3355).<br>
+      Florida telehealth provider registration TPAN3355. <a href="https://mqa-internet.doh.state.fl.us/MQASearchServices/Telehealth/LicenseVerification?LicInd=4155&amp;Procde=9603" target="_blank" rel="noopener">Verify with the Florida Department of Health</a><br>
       NPI: 1285125468 &bull; Mailing address: 3550 N Goldwater Blvd #1119, Scottsdale, AZ 85251 &bull; Phone: (480) 639-4722<br>
-      <a href="https://npcwoods.com/about/">About Chris</a> &bull; <a href="https://npiregistry.cms.hhs.gov/" target="_blank" rel="noopener">Verify NPI</a> &bull; <a href="https://npcwoods.com/medical-disclaimer/">Medical Disclaimer</a> &bull; <a href="https://npcwoods.com/privacy-policy/">Privacy Policy</a> &bull; <a href="https://npcwoods.com/terms-of-service/">Terms of Service</a> &bull; <span class="npc-footer-hipaa-badge">HIPAA Compliant</span>
+      <a href="https://npcwoods.com/about/">About Chris</a> &bull; <a href="https://npiregistry.cms.hhs.gov/" target="_blank" rel="noopener">Verify NPI</a> &bull; <a href="https://npcwoods.com/medical-disclaimer/">Medical Disclaimer</a> &bull; <a href="https://npcwoods.com/privacy-policy/">Privacy Policy</a> &bull; <a href="https://npcwoods.com/notice-of-privacy-practices/">Notice of Privacy Practices</a> &bull; <a href="https://npcwoods.com/terms-of-service/">Terms of Service</a> &bull; <span class="npc-footer-hipaa-badge">HIPAA Compliant</span>
       <p class="npc-footer-emergency">Text-based telehealth is not for emergencies. If you have chest pain, trouble breathing, or other emergency symptoms, call 911.</p>
     </div>
   </div>
@@ -1715,7 +1639,9 @@ img{display:block;max-width:100%}
     "@type": "MedicalBusiness",
     "@id": "https://npcwoods.com/#medical-business",
     "name": "NPCWoods",
-    "alternateName": "NPCWoods Telemedicine",
+    "alternateName": ["NPCWoods Telemedicine", "Nurse Practitioner Chris Woods"],
+    "founder": { "@type": "Person", "@id": "https://npcwoods.com/#chris-woods", "name": "Chris Woods, MSN, APRN, FNP-C, AGACNP-BC" },
+    "employee": { "@type": "Person", "@id": "https://npcwoods.com/#chris-woods", "name": "Chris Woods, MSN, APRN, FNP-C, AGACNP-BC" },
     "image": "https://npcwoods.com/wp-content/uploads/2026/04/chris-woods-headshot-160.webp",
     "telephone": "+14806394722",
     "url": "https://npcwoods.com",
@@ -1723,6 +1649,7 @@ img{display:block;max-width:100%}
     "priceRange": "$59",
     "sameAs": [
       "https://share.google/XlmNvRT4vihOJ8KBH",
+      "https://www.google.com/maps?cid=3312937827203639872",
       "https://www.facebook.com/people/NPCWoods-Telemed-Clinic/61576036816823/",
       "https://www.legitscript.com/websites/?checker_keywords=npcwoods.com"
     ],
@@ -1737,7 +1664,7 @@ img{display:block;max-width:100%}
   }
   </script>
 </footer>
-<!-- ===== END SHARED FOOTER ===== -->
+<!-- ===== END SITE FOOTER ===== -->
 
 <script>
 // FAQ accordion

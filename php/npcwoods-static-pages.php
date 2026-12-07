@@ -123,6 +123,7 @@ add_action( "template_redirect", function() {
     "screening-labs" => "screening-labs/index.html",
     "mastitis-treatment" => "mastitis-treatment/index.html",
     "urgent-care-cost" => "urgent-care-cost/index.html",
+    "urgent-care-price-guide" => "urgent-care-price-guide/index.html",
     );
 
     $slug = get_post_field( "post_name", get_queried_object_id() );
