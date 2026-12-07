@@ -16,6 +16,7 @@ add_action( 'template_redirect', function() {
         '/uti-treatment/augusta-ga/'           => 'uti-treatment/augusta-ga/index.html',
         '/uti-treatment/colorado-springs-co/'  => 'uti-treatment/colorado-springs-co/index.html',
         '/uti-treatment/reno-nv/'              => 'uti-treatment/reno-nv/index.html',
+        '/uti-treatment/boise-id/'             => 'uti-treatment/boise-id/index.html',
     );
 
     if ( isset( $path_map[ $path ] ) ) {
