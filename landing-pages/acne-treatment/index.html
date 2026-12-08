@@ -945,6 +945,25 @@ img{display:block;max-width:100%}
 <style id="acne-h1-holiday">
 .hero h1 .h1-holiday{display:block;font-size:.42em;line-height:1.25;letter-spacing:-0.01em;margin-top:14px;font-weight:700}
 </style>
+<style id="acne-meet-chris">
+/* Meet Chris block (GB-39 photo, kitchen 2026-12-07): Chris's real cutout, same ring treatment as /sick-on-new-years/ */
+.meet-chris{background:radial-gradient(700px 420px at 75% 40%,rgba(0,113,227,.28),transparent 70%),#07090f;color:#fff;padding:64px 24px}
+.meet-chris-inner{max-width:1040px;margin:0 auto;display:grid;grid-template-columns:minmax(0,380px) 1fr;gap:48px;align-items:center}
+.meet-chris .hero-cutout{position:relative;display:flex;justify-content:center;align-items:flex-end;width:340px;max-width:100%;margin:0 auto}
+.meet-chris .hero-cutout::before{content:"";position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:100%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 45%,rgba(255,255,255,.22),rgba(255,255,255,.03) 70%);border:6px solid rgba(0,113,227,.6)}
+.meet-chris .hero-cutout img{position:relative;width:88%;height:auto;filter:drop-shadow(0 18px 30px rgba(0,0,0,.45))}
+.meet-chris-copy .section-kicker{display:inline-block;margin-bottom:10px}
+.meet-chris-copy h2{font-size:40px;line-height:1.1;margin:0 0 14px;color:#fff}
+.meet-chris-copy .mc-cred{font-size:17px;font-weight:700;color:#a9cdff;margin:0 0 14px}
+.meet-chris-copy p{font-size:17px;line-height:1.65;color:#d6d9e2;margin:0 0 14px}
+.meet-chris-copy .mc-links a{color:#fff;text-decoration:underline;font-weight:600}
+@media(max-width:820px){
+ .meet-chris{padding:44px 20px}
+ .meet-chris-inner{grid-template-columns:1fr;gap:28px;text-align:center}
+ .meet-chris .hero-cutout{width:260px}
+ .meet-chris-copy h2{font-size:32px}
+}
+</style>
 <!-- NPCWOODS_CLOSURE_HEAD_START -->
 <style id="npcwoods-closure-banner-css">
 .npcwoods-closure-banner{display:none;box-sizing:border-box;width:100%;max-width:100%;overflow:hidden;background:#f5a524;color:#111;border-bottom:1px solid #c48412;z-index:10050}
@@ -1239,6 +1258,21 @@ html.npcwoods-closed-xmas .npcwoods-closure-banner{display:block}
       </div>
     </div>
     <p style="font-size:13px;color:var(--muted);margin-top:20px;text-align:center">You only pay the $59 if Chris can treat you by text. If you need in-person care, he’ll say so.</p>
+  </div>
+</section>
+
+<section class="meet-chris" id="meet-chris" aria-labelledby="meet-chris-h">
+  <div class="meet-chris-inner">
+    <div class="hero-cutout">
+      <img src="/assets/img/people/chris-cutout-600.webp" srcset="/assets/img/people/chris-cutout-400.webp 400w, /assets/img/people/chris-cutout-600.webp 600w, /assets/img/people/chris-cutout-900.webp 900w" sizes="(max-width:820px) 230px, 300px" width="600" height="839" alt="Chris Woods, nurse practitioner, smiling with arms crossed" loading="lazy" decoding="async">
+    </div>
+    <div class="meet-chris-copy">
+      <span class="section-kicker">Meet Chris</span>
+      <h2 id="meet-chris-h">The Nurse Practitioner who reads your text</h2>
+      <p class="mc-cred">Chris Woods, MSN, APRN, FNP-C, AGACNP-BC</p>
+      <p>No call center and no chatbot. Chris reads your message and your photos himself, then texts you a clear plan. If a text visit isn&rsquo;t the right fit for your skin, he&rsquo;ll tell you straight.</p>
+      <p class="mc-links"><a href="https://npcwoods.com/about/">About Chris</a> &middot; <a href="https://npcwoods.com/credentials/">Full credentials, NPI &amp; state licenses</a></p>
+    </div>
   </div>
 </section>
 
