@@ -38,7 +38,8 @@
       ['/sinus-infection-treatment/', 'Sinus infection'],
       ['/dental-pain/', 'Dental pain'],
       ['/ear-infection-treatment/', 'Ear infection'],
-      ['/ed-treatment/', 'ED treatment']
+      ['/ed-treatment/', 'ED treatment'],
+      ['/acne-treatment/', 'Acne treatment']
     ],
     allConditions: ['/conditions/', 'All conditions', 'Full list of what we treat'],
     states: [
