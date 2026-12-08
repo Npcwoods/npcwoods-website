@@ -124,6 +124,7 @@ add_action( "template_redirect", function() {
     "mastitis-treatment" => "mastitis-treatment/index.html",
     "acne-treatment" => "acne-treatment/index.html",
     "urgent-care-cost" => "urgent-care-cost/index.html",
+    "no-insurance" => "no-insurance/index.html",
     );
 
     $slug = get_post_field( "post_name", get_queried_object_id() );

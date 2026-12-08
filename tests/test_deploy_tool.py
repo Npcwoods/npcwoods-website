@@ -1085,6 +1085,12 @@ class FileOptionTest(unittest.TestCase):
 
 WA_REL = "landing-pages/washington-uti-treatment/index.html"
 WA_SENTENCE = "NPCWoods doesn&rsquo;t take insurance, so there&rsquo;s nothing to file."
+NO_INSURANCE_RELS = (
+    "landing-pages/no-insurance/index.html",
+    "landing-pages/uti-treatment/index.html",
+    "landing-pages/acne-treatment/index.html",
+    "landing-pages/sinus-infection-treatment/index.html",
+)
 
 
 class PerPageAllowedSentenceTest(unittest.TestCase):
@@ -1102,7 +1108,13 @@ class PerPageAllowedSentenceTest(unittest.TestCase):
 
     def test_ledger_entry_is_exactly_the_washington_sentence(self):
         ledger = json.loads(LEDGER.read_text())
-        self.assertEqual(ledger["banned_word_allowed_phrases_by_page"], {WA_REL: [WA_SENTENCE]})
+        by_page = ledger["banned_word_allowed_phrases_by_page"]
+        self.assertEqual(by_page[WA_REL], [WA_SENTENCE])
+        # Chris 2026-12-07 9:15 PM ET: "Let's do 1 and 4 please!" approved the /no-insurance/ hub and a hero line + one FAQ
+        # on the three main money pages. Nothing else gets a per-page exception without a new yes from Chris.
+        self.assertEqual(set(by_page), {WA_REL, *NO_INSURANCE_RELS})
+        for rel in NO_INSURANCE_RELS:
+            self.assertNotIn(WA_SENTENCE, by_page[rel])
 
     def test_sentence_once_on_that_page_passes(self):
         [item] = self._plan("washington-uti-treatment", f"Cash-pay. {WA_SENTENCE}")
