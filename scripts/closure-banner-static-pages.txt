@@ -161,6 +161,7 @@ montana-telemedicine
 murphy-nc
 nevada-telemedicine
 new-mexico-telemedicine
+no-insurance
 north-carolina-telemedicine
 notice-of-privacy-practices
 online-urgent-care-info
