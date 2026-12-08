@@ -132,9 +132,34 @@
   "banned_word_allowed_phrases_by_page": {
     "landing-pages/washington-uti-treatment/index.html": [
       "NPCWoods doesn&rsquo;t take insurance, so there&rsquo;s nothing to file."
+    ],
+    "landing-pages/uti-treatment/index.html": [
+      "<strong>No insurance needed, $59 flat.</strong>",
+      ">Do I need insurance?<",
+      "\"Do I need insurance?\""
+    ],
+    "landing-pages/acne-treatment/index.html": [
+      "<strong>No insurance needed, $59 flat.</strong>",
+      ">Do I need insurance?<",
+      "\"Do I need insurance?\""
+    ],
+    "landing-pages/sinus-infection-treatment/index.html": [
+      "<strong>No insurance needed, $59 flat.</strong>",
+      ">Do I need insurance?<",
+      "\"Do I need insurance?\""
+    ],
+    "landing-pages/no-insurance/index.html": [
+      "<title>No Insurance? $59 Text Visit | NPCWoods</title>",
+      "content=\"No Insurance? $59 Text Visit, Self-Pay | NPCWoods\"",
+      "content=\"No Insurance? $59 Flat Text Visit | NPCWoods\"",
+      "<h1>No insurance? $59 text visit.</h1>",
+      ">Do I need insurance to use NPCWoods?<",
+      "\"Do I need insurance to use NPCWoods?\"",
+      "\"No insurance? $59 text visit\"",
+      "\"No Insurance\""
     ]
   },
-  "banned_word_allowed_phrases_by_page_rule": "One-page, one-sentence exceptions to the banned-word guard. Chris, 2026-11-02 13:59 ET: \"Keep the insurance line on the Washington UTI page and OK a one-time pass past the lock to push it live.\" deploy.py requires the sentence to appear exactly once on that page; any other banned word on the page, or this sentence on any other page, still blocks. Add entries only after Chris says yes to each one.",
+  "banned_word_allowed_phrases_by_page_rule": "One-page, one-sentence exceptions to the banned-word guard. Chris, 2026-11-02 13:59 ET: \"Keep the insurance line on the Washington UTI page and OK a one-time pass past the lock to push it live.\" deploy.py requires the sentence to appear exactly once on that page; any other banned word on the page, or this sentence on any other page, still blocks. Add entries only after Chris says yes to each one. Chris, 2026-12-07 9:15 PM ET: \"Let’s do 1 and 4 please!\" (a /no-insurance/ hub page plus a \"No insurance needed, $59 flat\" line and one FAQ on the main money pages). Those entries are tight, delimiter-anchored strings (tag or quote on each side) so every use of the word on /no-insurance/, /uti-treatment/, /acne-treatment/ and /sinus-infection-treatment/ is pinned to one exact spot (title, social titles, H1, hero line, one FAQ question in the page and one in its FAQPage schema).",
   "credential_line": "MSN, APRN, FNP-C, AGACNP-BC",
   "page_must_not_match_regex": [
     "(?<![A-Za-z])ACNP-BC"
