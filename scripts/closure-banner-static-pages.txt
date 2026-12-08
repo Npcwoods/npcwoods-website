@@ -7,6 +7,7 @@
 # Also excluded: services, healthcare-contact (fixed header sits on top of the banner) and path-visit (fixed full-screen canvas paints over it).
 # Also excluded by Chris (2026-12-06 5:15 PM ET): the start-* ad landers (start-dental, start-sinus, start-uri, start-uti) stay untouched on live.
 about
+acne-treatment
 alternatives-to-teladoc
 arizona-telemedicine
 arizona-uti-treatment

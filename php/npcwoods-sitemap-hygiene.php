@@ -41,6 +41,7 @@ function npcwoods_smh_static_pages() {
 		'/uti-treatment/uti-antibiotics-online/'           => 'uti-treatment/uti-antibiotics-online/index.html',
 		'/alternatives-to-teladoc/'                        => 'alternatives-to-teladoc/index.html',
 		'/poison-ivy/'                                     => 'poison-ivy/index.html', // kept poison ivy page (2026-10-29)
+		'/acne-treatment/'                                 => 'acne-treatment/index.html', // new acne money page (kitchen 2026-12-07)
 	);
 }
 
