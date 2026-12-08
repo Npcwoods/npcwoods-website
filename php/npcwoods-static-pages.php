@@ -122,6 +122,7 @@ add_action( "template_redirect", function() {
     "washington-uti-treatment" => "washington-uti-treatment/index.html",
     "screening-labs" => "screening-labs/index.html",
     "mastitis-treatment" => "mastitis-treatment/index.html",
+    "acne-treatment" => "acne-treatment/index.html",
     "urgent-care-cost" => "urgent-care-cost/index.html",
     );
 
