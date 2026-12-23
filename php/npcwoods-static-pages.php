@@ -146,7 +146,7 @@ add_action( "template_redirect", function() {
 /**
  * Christmas 2026 closure banner (kitchen, 2026-12-06).
  *
- * Sitewide notice for Dec 23, 2026 9:00 PM ET through Dec 25, 2026 11:59 PM ET
+ * Sitewide notice for Dec 23, 2026 12:00 AM ET through Dec 25, 2026 11:59 PM ET
  * (America/New_York). Markup is always injected so Rocket's full-page cache
  * cannot leave a stale show/hide decision in the HTML.
  *
@@ -186,7 +186,7 @@ function npcwoods_closure_banner_window_active( $now = null ) {
 		$now = new DateTimeImmutable( $now->format( 'c' ) );
 		$now = $now->setTimezone( $tz );
 	}
-	$start = new DateTimeImmutable( '2026-12-23 21:00:00', $tz );
+	$start = new DateTimeImmutable( '2026-12-23 00:00:00', $tz );
 	// Inclusive of 11:59 PM ET on Dec 25; hides at the first moment of Dec 26.
 	$end   = new DateTimeImmutable( '2026-12-26 00:00:00', $tz );
 	return ( $now >= $start && $now < $end );
@@ -214,7 +214,7 @@ html.npcwoods-closed-xmas .npcwoods-closure-banner{display:block}
 </style>
 <script id="npcwoods-closure-banner-js">
 (function(){
-  var start=Date.parse("2026-12-23T21:00:00-05:00");
+  var start=Date.parse("2026-12-23T00:00:00-05:00");
   var end=Date.parse("2026-12-26T00:00:00-05:00");
   var force=false;
   try{force=/(?:^|[?&])npcwoods_closure_preview=1(?:&|$)/.test(location.search)}catch(e){}
