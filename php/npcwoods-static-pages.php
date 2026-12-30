@@ -123,6 +123,7 @@ add_action( "template_redirect", function() {
     "screening-labs" => "screening-labs/index.html",
     "mastitis-treatment" => "mastitis-treatment/index.html",
     "acne-treatment" => "acne-treatment/index.html",
+    "seasick-patch" => "seasick-patch/index.html",
     "urgent-care-cost" => "urgent-care-cost/index.html",
     "no-insurance" => "no-insurance/index.html",
     );
