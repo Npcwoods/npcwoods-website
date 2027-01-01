@@ -14,7 +14,7 @@ HERE = Path(__file__).parent
 ROOT = HERE.parents[1]
 OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / 'landing-pages' / 'employers' / 'index.html'
 
-SMS_BODY = "Hey Chris, I would like to start a visit."
+SMS_BODY = "Hey Chris, can I start a visit?"
 SMS = "sms:4806394722?body=" + urllib.parse.quote(SMS_BODY)
 
 FAQ = [
